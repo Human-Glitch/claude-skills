@@ -46,12 +46,14 @@ This plugin ships no standalone agent definitions, so the same package works on 
 
 ## Install
 
-Plugin:
+Claude:
 
 ```text
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
 /plugin install ai-engineering-skills@two-bit-foundry
 ```
+
+OpenAI: install `ai-engineering-skills` from the plugin directory in ChatGPT or Codex once it is listed.
 
 Manual: copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`.
 
