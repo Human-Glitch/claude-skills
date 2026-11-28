@@ -18,6 +18,7 @@ Personal Claude Code skills, grouped by purpose.
 | code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | test-strategy | Boundary-only testing policy with given/when/then test names |
 | code-first-migrations | Models as the schema source, with forward-only migrations |
+| containerization-strategy | Docker Compose local development and image security |
 
 ## Delivery
 

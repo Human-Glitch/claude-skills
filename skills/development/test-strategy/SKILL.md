@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: Test strategy and policy for creating or updating tests. Use when asked to write, modify, or review tests, mocks, fixtures, or testing approach so tests remain declarative, deterministic, and real-code only, with mocks only at external boundaries. Allowed kinds are unit, integration, and behavioral tests; integration tests carry extra restrictions because they are heavy. UI tests are behavioral tests that cover key user behaviors and business logic only, never visual validation, run with the codebase's UI testing tool. App guard tests are banned. E2E tests, smoke tests, and CI/CD work are out of scope and deferred to another skill. Test names always use given when then. Always use a testing framework appropriate for the codebase(s).
+description: Test strategy and policy for creating or updating tests. Use when asked to write, modify, or review tests, mocks, fixtures, or testing approach so tests remain declarative, deterministic, and real-code only, with mocks only at external boundaries. Allowed kinds are unit, integration, and behavioral tests; integration tests carry extra restrictions because they are heavy. UI tests are behavioral tests that cover key user behaviors and business logic only, never visual validation, run with the codebase's UI testing tool. App guard tests are banned. E2E tests, smoke tests, and CI/CD work are out of scope and deferred to cicd. Test names always use given when then. Always use a testing framework appropriate for the codebase(s).
 ---
 
 # Test Strategy
@@ -19,7 +19,7 @@ Other kinds of tests are banned:
 
 ## Out of Scope
 
-E2E tests, smoke tests, and CI/CD work are out of scope for this skill. Defer them to another skill.
+E2E tests, smoke tests, and CI/CD work are out of scope for this skill. Defer them to cicd.
 
 ## Unit and Integration Tests
 
@@ -45,14 +45,14 @@ Integration tests are heavy and can slow down development, so they are allowed b
 ## Workflow
 
 1. Load `references/TESTING_GUIDE.md` if you need detailed rules or edge cases.
-2. Classify the work as unit, integration, or behavioral. Do not write app guard tests. If the work is E2E testing, smoke testing, or CI/CD, defer to another skill.
+2. Classify the work as unit, integration, or behavioral. Do not write app guard tests. If the work is E2E testing, smoke testing, or CI/CD, defer to cicd.
 3. For integration tests, check the restrictions above before writing anything.
 4. Review existing tests first; extend the closest spec before adding new ones.
 
 ## Guardrails
 
 - Do not write app guard tests.
-- Do not cover E2E tests, smoke tests, or CI/CD work; defer to another skill.
+- Do not cover E2E tests, smoke tests, or CI/CD work; defer to cicd.
 - Place tests in the existing tests folder, never inline with source code.
 - Write UI tests only as component-level interaction tests, and only for key user behaviors that must always work. They may cover business logic.
 - Never use UI tests for visual validation: no screenshots, visual regression, layout, or styling checks.

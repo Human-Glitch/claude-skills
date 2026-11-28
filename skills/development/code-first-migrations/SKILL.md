@@ -25,9 +25,9 @@ The models are the source of truth for the database schema. Change the models, g
 - Edit a generated migration only to support commands the CLI does not generate automatically, and only before it is applied.
 - Migrations are forward only. Do not write down or revert migrations.
 - Never edit or delete a migration that has been committed or shared. Fix a mistake in one with a new migration.
-- A migration applied only to the local database and never shared may be discarded by resetting the local database and regenerating it. Never reset a shared database.
+- A migration applied only to the local database and never shared may be discarded by resetting the local database and regenerating it, but always ask the user first whether the reset is allowed. Never reset a shared database.
 - Every migration must leave the previous app version working, so a rollback never needs the schema to go back.
 - Destructive changes are never allowed: no dropping tables or columns and no deleting data. The only exceptions are changing indexes, and updating data types as long as the existing data allows it. If a model change would produce any other destructive change, stop and tell the user.
-- Before a data type update or a unique index, check that the existing data allows it. If any value would not convert or would conflict, stop and tell the user.
+- Before a data type update or a unique index, check that the existing data allows it. If any value would not convert or would conflict, stop and tell the user. Run this check before starting any containers that apply migrations on startup.
 - Preserve data on a rename. A generated drop and create pair for a rename must be edited into a rename command.
 - Never add comments to migrations.

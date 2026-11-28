@@ -60,7 +60,7 @@ There are three kinds of test that we care about:
 Other kinds of tests are banned:
 - App guard tests
 
-E2E tests, smoke tests, and CI/CD work are out of scope for this guide. Defer them to another skill.
+E2E tests, smoke tests, and CI/CD work are out of scope for this guide. Defer them to cicd.
 
 ### Unit and Integration Tests
 
