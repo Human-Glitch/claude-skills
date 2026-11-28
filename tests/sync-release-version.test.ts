@@ -3,9 +3,15 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { syncReleaseVersion } from "../scripts/services/sync-release-version.mjs";
+import { syncReleaseVersion } from "../scripts/services/sync-release-version.ts";
 
-function makeRepo() {
+interface VersionedJson {
+  name: string;
+  version: string;
+  license?: string;
+}
+
+function makeRepo(): string {
   const root = mkdtempSync(join(tmpdir(), "sync-version-"));
   mkdirSync(join(root, ".claude-plugin"), { recursive: true });
   writeFileSync(join(root, ".claude-plugin", "plugin.json"), `${JSON.stringify({ name: "demo", version: "1.0.0", license: "MIT" }, null, 2)}\n`);
@@ -13,7 +19,7 @@ function makeRepo() {
   return root;
 }
 
-const readJson = (root, path) => JSON.parse(readFileSync(join(root, path), "utf8"));
+const readJson = (root: string, path: string): VersionedJson => JSON.parse(readFileSync(join(root, path), "utf8")) as VersionedJson;
 
 test("given a release version, when synced, then the plugin manifest takes that version", () => {
   const root = makeRepo();

@@ -7,8 +7,33 @@ const DISPLAY_NAME_MAX = 30;
 const SHORT_DESCRIPTION = "Engineering workflow skills";
 const CATEGORY = "Developer Tools";
 
-function findSkillDirs(dir) {
-  const found = [];
+export interface SourceManifest {
+  name: string;
+  version: string;
+  description: string;
+  author: { name: string; email?: string; url?: string };
+  license?: string;
+  homepage?: string;
+  repository?: string;
+  keywords?: string[];
+  supportUrl?: string;
+  privacyPolicyUrl?: string;
+}
+
+export interface BuildOptions {
+  root: string;
+  outDir: string;
+  zip?: boolean;
+}
+
+export interface BuildResult {
+  packageDir: string;
+  skillCount: number;
+  zipPath?: string;
+}
+
+function findSkillDirs(dir: string): string[] {
+  const found: string[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const path = join(dir, entry.name);
@@ -18,22 +43,21 @@ function findSkillDirs(dir) {
   return found;
 }
 
-function titleCase(name) {
+function titleCase(name: string): string {
   return name
     .split("-")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
 
-function readSkillName(skillDir) {
+function readSkillName(skillDir: string): string {
   const text = readFileSync(join(skillDir, "SKILL.md"), "utf8");
   const match = text.match(/^---\r?\n[\s\S]*?^name:\s*(.+?)\s*$/m);
-  return match ? match[1] : basename(skillDir);
+  return match?.[1] ?? basename(skillDir);
 }
 
-function buildManifest(source) {
-  const displayName = titleCase(source.name).slice(0, DISPLAY_NAME_MAX);
-  const manifest = {
+function buildManifest(source: SourceManifest) {
+  return {
     $schema: SCHEMA_URL,
     name: source.name,
     version: source.version,
@@ -46,7 +70,7 @@ function buildManifest(source) {
     extensions: {
       "com.openai": {
         interface: {
-          displayName,
+          displayName: titleCase(source.name).slice(0, DISPLAY_NAME_MAX),
           shortDescription: SHORT_DESCRIPTION,
           longDescription: source.description,
           developerName: source.author.name,
@@ -61,20 +85,20 @@ function buildManifest(source) {
       },
     },
   };
-  return manifest;
 }
 
-export function buildOpenAiPackage({ root, outDir, zip = false }) {
-  const source = JSON.parse(readFileSync(join(root, ".claude-plugin", "plugin.json"), "utf8"));
+export function buildOpenAiPackage({ root, outDir, zip = false }: BuildOptions): BuildResult {
+  const source = JSON.parse(readFileSync(join(root, ".claude-plugin", "plugin.json"), "utf8")) as SourceManifest;
   const packageDir = join(outDir, "openai", source.name);
   rmSync(join(outDir, "openai"), { recursive: true, force: true });
   mkdirSync(join(packageDir, "skills"), { recursive: true });
 
-  const seen = new Map();
+  const seen = new Map<string, string>();
   for (const skillDir of findSkillDirs(join(root, "skills"))) {
     const name = readSkillName(skillDir);
-    if (seen.has(name)) {
-      throw new Error(`Duplicate skill name "${name}" in ${seen.get(name)} and ${skillDir}`);
+    const existing = seen.get(name);
+    if (existing) {
+      throw new Error(`Duplicate skill name "${name}" in ${existing} and ${skillDir}`);
     }
     seen.set(name, skillDir);
     cpSync(skillDir, join(packageDir, "skills", name), { recursive: true });
@@ -85,7 +109,7 @@ export function buildOpenAiPackage({ root, outDir, zip = false }) {
 
   writeFileSync(join(packageDir, "plugin.json"), `${JSON.stringify(buildManifest(source), null, 2)}\n`);
 
-  const result = { packageDir, skillCount: seen.size };
+  const result: BuildResult = { packageDir, skillCount: seen.size };
   if (zip) {
     const zipPath = join(outDir, `${source.name}-openai.zip`);
     rmSync(zipPath, { force: true });

@@ -71,5 +71,5 @@ CI runs the tests, validates the Claude plugin, and builds the OpenAI zip on eve
 ## Publishing
 
 - Claude: `claude plugin validate . --strict`, then submit at https://claude.ai/directory/manage.
-- OpenAI: `node scripts/build-openai.mjs` builds `dist/ai-engineering-skills-openai.zip` (skills flattened), then upload it as a Skills only plugin at https://platform.openai.com/plugins.
-- Tests: `node --test tests/`.
+- OpenAI: `bun run build:openai` builds `dist/ai-engineering-skills-openai.zip` (skills flattened), then upload it as a Skills only plugin at https://platform.openai.com/plugins.
+- Tests: `bun run test`, and typecheck with `bun run typecheck`.

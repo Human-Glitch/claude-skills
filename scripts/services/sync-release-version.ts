@@ -6,13 +6,18 @@ const SEMVER =
 
 const VERSIONED_FILES = [".claude-plugin/plugin.json", "package.json"];
 
-export function syncReleaseVersion({ root, version }) {
+export interface SyncOptions {
+  root: string;
+  version?: string;
+}
+
+export function syncReleaseVersion({ root, version }: SyncOptions): void {
   if (!version) throw new Error("Missing release version");
   if (!SEMVER.test(version)) throw new Error(`"${version}" is not a semantic version`);
 
   const updates = VERSIONED_FILES.map((path) => {
     const fullPath = join(root, path);
-    const data = JSON.parse(readFileSync(fullPath, "utf8"));
+    const data = JSON.parse(readFileSync(fullPath, "utf8")) as Record<string, unknown>;
     return { fullPath, contents: `${JSON.stringify({ ...data, version }, null, 2)}\n` };
   });
 

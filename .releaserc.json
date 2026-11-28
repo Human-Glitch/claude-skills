@@ -16,7 +16,7 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "node scripts/sync-release-version.mjs ${nextRelease.version} && node scripts/build-openai.mjs"
+        "prepareCmd": "node scripts/sync-release-version.ts ${nextRelease.version} && node scripts/build-openai.ts"
       }
     ],
     [

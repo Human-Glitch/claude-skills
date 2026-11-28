@@ -4,10 +4,24 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
-const config = JSON.parse(readFileSync(join(repoRoot, ".releaserc.json"), "utf8"));
+interface PluginOptions {
+  prepareCmd?: string;
+  assets?: (string | { path: string })[];
+  message?: string;
+  successComment?: boolean;
+  failComment?: boolean;
+  releasedLabels?: boolean;
+}
 
-function pluginOptions(name) {
+interface ReleaseConfig {
+  branches: string[];
+  plugins: (string | [string, PluginOptions])[];
+}
+
+const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const config = JSON.parse(readFileSync(join(repoRoot, ".releaserc.json"), "utf8")) as ReleaseConfig;
+
+function pluginOptions(name: string): PluginOptions {
   const entry = config.plugins.find((plugin) => (Array.isArray(plugin) ? plugin[0] : plugin) === name);
   return Array.isArray(entry) ? entry[1] : {};
 }
@@ -17,13 +31,13 @@ test("given the release config, when read, then it releases from main", () => {
 });
 
 test("given the release config, when prepared, then the version is synced before the package is built", () => {
-  const { prepareCmd } = pluginOptions("@semantic-release/exec");
+  const { prepareCmd = "" } = pluginOptions("@semantic-release/exec");
 
-  assert.match(prepareCmd, /sync-release-version\.mjs \$\{nextRelease\.version\}.*build-openai\.mjs/);
+  assert.match(prepareCmd, /sync-release-version\.ts \$\{nextRelease\.version\}.*build-openai\.ts/);
 });
 
 test("given the release config, when committing, then the synced manifests are committed with skip ci", () => {
-  const { assets, message } = pluginOptions("@semantic-release/git");
+  const { assets = [], message = "" } = pluginOptions("@semantic-release/git");
 
   assert.ok(assets.includes(".claude-plugin/plugin.json"));
   assert.ok(assets.includes("package.json"));
@@ -31,9 +45,9 @@ test("given the release config, when committing, then the synced manifests are c
 });
 
 test("given the release config, when publishing, then the OpenAI package is attached to the release", () => {
-  const { assets } = pluginOptions("@semantic-release/github");
+  const { assets = [] } = pluginOptions("@semantic-release/github");
 
-  assert.ok(assets.some((asset) => asset.path === "dist/ai-engineering-skills-openai.zip"));
+  assert.ok(assets.some((asset) => typeof asset !== "string" && asset.path === "dist/ai-engineering-skills-openai.zip"));
 });
 
 test("given the release config, when publishing, then issue and pull request comments are disabled", () => {
