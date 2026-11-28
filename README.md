@@ -1,75 +1,157 @@
+<div align="center">
+
+<img src="assets/logo.png" alt="Two Bit Foundry" width="120">
+
 # ai-engineering-skills
 
-Engineering skills for AI coding agents, grouped by purpose.
+**Engineering skills for AI coding agents, from planning to delivery.**
 
-## Planning
+[![CI](https://github.com/TwoBitFoundry/ai-engineering-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/TwoBitFoundry/ai-engineering-skills/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-| Skill | Purpose |
-|---|---|
-| product-roadmap | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
-| prd | Break a plan or roadmap milestone into phase PRDs in `docs/` |
+[Philosophy](#philosophy) · [Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing)
 
-## Development
+</div>
 
-| Skill | Purpose |
-|---|---|
-| implement | Implement plan phases using tdd with one commit per phase |
-| tdd | Red-green-refactor cycles over small slices, following test-strategy |
-| debugging | Reproduce, isolate the root cause, and fix with tdd |
-| refactor | Behavior-preserving restructuring in small green steps, one commit per refactor |
-| reviewer | Independent read-only phase review, run by implement before each commit |
+Skills are folders of instructions that an AI coding agent loads on demand, following the [Agent Skills](https://agentskills.io) format. This collection covers the whole engineering lifecycle: practices to follow, planning, development, and delivery. Each skill is a `SKILL.md` that your agent picks up when the task matches its description.
 
-## Best practices
+## Philosophy
 
-| Skill | Purpose |
-|---|---|
-| code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
-| test-strategy | Boundary-only testing policy with given/when/then test names |
-| containerization-strategy | Docker Compose local development and image security |
-| code-first-migrations | Models as the schema source, with forward-only migrations |
-| observability | OpenTelemetry logging, metrics, tracing, and health checks |
-| code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
-| security | Input validation, safe data access, and secret scanning |
-| scaling-strategy | What to scale and when, scoped by level |
-| auth | JWT bearer authentication, authorization, and frontend credential storage |
+Anyone with an idea should be able to build it the way an experienced engineer would. This suite packages an engineering skillset as skills your agent follows, so a person with an idea does not need to master a discipline to get a good result.
 
-## Delivery
-
-| Skill | Purpose |
-|---|---|
-| cicd | GitHub Actions pipeline stages, deploy, and release |
-| quality-gates | Pre-commit hook that applies lint and runs related tests |
+- **Ideas become plans.** Work starts from a roadmap and phased requirements, so what gets built is agreed before any code is written.
+- **Practice over improvisation.** Test-first development, simple designs, secure defaults, and observable systems are the default, not an afterthought.
+- **Small, checked steps.** Each phase is built in small slices, evaluated independently, gated by lint and tests, and committed once.
+- **Delivery is part of the job.** The same skills carry the work through the pipeline to release.
 
 ## Install
 
-Claude:
+Install through one route per agent. Installing the same skills twice duplicates them.
 
-```bash
+<details>
+<summary><strong>Claude</strong></summary>
+
+```text
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
 /plugin install ai-engineering-skills@two-bit-foundry
 ```
 
-Manual: copy a skill folder into `~/.agents/skills/`.
+The plugin updates when a new version is released.
 
-## Versioning
+</details>
 
-This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and releases itself from commit messages with [semantic-release](https://github.com/semantic-release/semantic-release). Installed Claude users only receive updates when the version changes, so every release matters.
+<details>
+<summary><strong>OpenAI</strong></summary>
 
-Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/). A workflow checks the pull request title.
+Install `ai-engineering-skills` from the plugin directory in ChatGPT or Codex once it is listed.
 
-- `fix:` bumps the patch version, for wording fixes and clarifications that do not change behavior.
-- `feat:` bumps the minor version, for a new skill or a new capability in an existing skill.
-- `feat!:` or a `BREAKING CHANGE:` footer bumps the major version, for a removed or renamed skill, or a workflow change that breaks how a skill is used.
-- `docs:`, `chore:`, `test:`, `ci:`, and `refactor:` do not trigger a release.
+</details>
 
-On every push to `main`, the release workflow works out the next version from the commits since the last release. When there is one, it updates the version in `.claude-plugin/plugin.json` and `package.json`, builds the OpenAI package, commits the bump with `[skip ci]`, tags `v<version>`, and publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI. The first release is `1.0.0`.
+<details>
+<summary><strong>Any other agent</strong></summary>
 
-The workflow pushes the version commit with the organization secret `SEMANTIC_RELEASE_TOKEN`, a fine-grained token with Contents read and write access to this repository. The token's owner must be allowed to bypass the review rule on `main`.
+Copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
 
-CI runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`.
+</details>
 
-## Publishing
+## Workflow
 
-- Claude: `claude plugin validate . --strict`, then submit at https://claude.ai/directory/manage.
-- OpenAI: `bun run build:openai` builds `dist/ai-engineering-skills-openai.zip` (skills flattened), then upload it as a Skills only plugin at https://platform.openai.com/plugins.
-- Tests: `bun run test`, and typecheck with `bun run typecheck`.
+The skills compose. Your agent checks for a matching skill before each task, and the skills hand off to each other.
+
+### Planning
+
+1. **[product-roadmap](skills/planning/product-roadmap)** scopes the product and organizes the work into lifecycle milestones.
+2. **[prd](skills/planning/prd)** breaks a milestone into phases, each saved in `docs/`.
+
+### Development
+
+3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
+4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
+5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed.
+
+**[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
+
+### Delivery
+
+6. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
+
+The best practices skills apply throughout.
+
+## Skills
+
+Skills are grouped by purpose and listed alphabetically within each group.
+
+### Best practices
+
+| Skill | Purpose |
+|---|---|
+| [auth](skills/best-practices/auth) | JWT bearer authentication, authorization, and frontend credential storage |
+| [code-conventions](skills/best-practices/code-conventions) | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
+| [code-first-migrations](skills/best-practices/code-first-migrations) | Models as the schema source, with forward-only migrations |
+| [code-principles](skills/best-practices/code-principles) | KISS, YAGNI, separation of concerns, and inversion of control |
+| [containerization-strategy](skills/best-practices/containerization-strategy) | Docker Compose local development and image security |
+| [observability](skills/best-practices/observability) | OpenTelemetry logging, metrics, tracing, and health checks |
+| [scaling-strategy](skills/best-practices/scaling-strategy) | What to scale and when, scoped by level |
+| [security](skills/best-practices/security) | Input validation, safe data access, and secret scanning |
+| [test-strategy](skills/best-practices/test-strategy) | Boundary-only testing policy with given/when/then test names |
+
+### Planning
+
+| Skill | Purpose |
+|---|---|
+| [prd](skills/planning/prd) | Break a plan or roadmap milestone into phase PRDs in `docs/` |
+| [product-roadmap](skills/planning/product-roadmap) | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
+
+### Development
+
+| Skill | Purpose |
+|---|---|
+| [debugging](skills/development/debugging) | Reproduce, isolate the root cause, and fix with tdd |
+| [evaluator](skills/development/evaluator) | Independent read-only phase evaluation, run by implement before each commit |
+| [implement](skills/development/implement) | Implement plan phases using tdd with one commit per phase |
+| [refactor](skills/development/refactor) | Behavior-preserving restructuring in small green steps, one commit per refactor |
+| [tdd](skills/development/tdd) | Red-green-refactor cycles over small slices, following test-strategy |
+
+### Delivery
+
+| Skill | Purpose |
+|---|---|
+| [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
+| [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
+
+> [!NOTE]
+> The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement` runs once per phase before the commit.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`skills/`](skills) | Every skill, grouped into `best-practices`, `planning`, `development`, and `delivery` |
+| [`.claude-plugin/`](.claude-plugin) | The Claude plugin and marketplace manifests |
+| [`scripts/`](scripts) | The build that flattens the skills into the OpenAI package |
+| [`tests/`](tests) | Tests for the build and the release configuration |
+
+A skill is a folder with a `SKILL.md`. Only `name` and `description` are required in its frontmatter:
+
+```markdown
+---
+name: my-skill
+description: What the skill does and when the agent should use it.
+---
+
+# My Skill
+
+Instructions the agent follows.
+```
+
+## Contributing
+
+1. Fork the repository and create a branch.
+2. Add or change a skill under the matching folder in `skills/`.
+3. Run `bun run test` and `bun run typecheck`.
+4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/) title, such as `feat: add a skill` or `fix: clarify a skill`. A check validates the title.
+
+## License
+
+[MIT](LICENSE) © TwoBitFoundry. See the [privacy policy](PRIVACY.md).

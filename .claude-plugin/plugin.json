@@ -19,9 +19,9 @@
     "best-practices"
   ],
   "skills": [
+    "./skills/best-practices",
     "./skills/planning",
     "./skills/development",
-    "./skills/best-practices",
     "./skills/delivery"
   ],
   "supportUrl": "https://github.com/TwoBitFoundry/ai-engineering-skills/issues",
