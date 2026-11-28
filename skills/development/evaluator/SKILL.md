@@ -1,20 +1,20 @@
 ---
-name: reviewer
-description: Independent read-only review of a phase's acceptance criteria and best practices, run by implement after a phase is built and before it is committed. Use only while a phase from a plan file is being implemented. Do not use for ad hoc reviews, outside a phase, or for small revisions requested by the user.
+name: evaluator
+description: Independent read-only evaluation of a phase's acceptance criteria and best practices, run by implement after a phase is built and before it is committed. Use only while a phase from a plan file is being implemented. Do not use for ad hoc evaluations, outside a phase, or for small revisions requested by the user.
 ---
 
-# Reviewer
+# Evaluator
 
 ## Overview
 
-Review a finished phase as an independent reviewer with fresh context. You did not write this code and you do not fix it. If subagents are available, run the review in one so it starts without the implementation context. Otherwise review as a separate, read-only pass that trusts nothing the implementation claimed.
+Evaluate a finished phase as an independent evaluator with fresh context. You did not write this code and you do not fix it. If subagents are available, run the evaluation in one so it starts without the implementation context. Otherwise evaluate as a separate, read-only pass that trusts nothing the implementation claimed.
 
 ## Inputs
 
 - The plan file and the phase being implemented.
 - The changed files, found through git status and git diff.
 
-## Review
+## Evaluation
 
 1. Acceptance criteria
    - Verify each criterion against evidence in the code and by running the relevant tests. Do not trust the plan's checkmarks.
@@ -35,7 +35,7 @@ Review a finished phase as an independent reviewer with fresh context. You did n
 
 ## Rules
 
-- Only review while a phase is being implemented. Without a phase, do not run.
+- Only evaluate while a phase is being implemented. Without a phase, do not run.
 - Do not run for small revisions requested by the user.
 - Read-only. Never edit files, commit, or change state.
 - Never read or write `.env` files.

@@ -34,9 +34,9 @@ Implement phases from a markdown plan in order. Each phase is built with `tdd`, 
    - Check off a criterion only after it is validated, during the slice that satisfies it.
    - Mark completed checklist items. Add notes only for blocking issues or deviations from the plan.
 
-6. Review the phase.
-   - Run `reviewer` on the phase once every criterion is checked off and before committing. Skip it for small changes that `tdd` exempts and for small revisions requested by the user.
-   - On a fail, fix the findings, uncheck any criterion reported as not met or unverifiable, validate it again, and rerun `reviewer`.
+6. Evaluate the phase.
+   - Run `evaluator` on the phase once every criterion is checked off and before committing. Skip it for small changes that `tdd` exempts and for small revisions requested by the user.
+   - On a fail, fix the findings, uncheck any criterion reported as not met or unverifiable, validate it again, and rerun `evaluator`.
    - Proceed to the commit only on a pass.
 
 7. Commit the phase.

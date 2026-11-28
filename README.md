@@ -28,9 +28,9 @@ Engineering skills for AI coding agents, grouped by purpose.
 | Skill | Purpose |
 |---|---|
 | debugging | Reproduce, isolate the root cause, and fix with tdd |
+| evaluator | Independent read-only phase evaluation, run by implement before each commit |
 | implement | Implement plan phases using tdd with one commit per phase |
 | refactor | Behavior-preserving restructuring in small green steps, one commit per refactor |
-| reviewer | Independent read-only phase review, run by implement before each commit |
 | tdd | Red-green-refactor cycles over small slices, following test-strategy |
 
 ## Delivery
@@ -42,7 +42,7 @@ Engineering skills for AI coding agents, grouped by purpose.
 
 ## Agents
 
-This plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent reviewer is the `reviewer` skill in Development, which `implement` runs once per phase before the commit.
+This plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill in Development, which `implement` runs once per phase before the commit.
 
 ## Install
 
