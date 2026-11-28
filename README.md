@@ -122,7 +122,7 @@ Skills are grouped by purpose and listed alphabetically within each group.
 |---|---|
 | [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
 | [git](skills/delivery/git) | Branch naming, Conventional Commits, small commits, and rules that protect history and hooks |
-| [pr](skills/delivery/pr) | Small pull requests with a Conventional Commits title, a summary and test plan, and review handling |
+| [pr](skills/delivery/pr) | Small pull requests with a Conventional Commits title, a Summary, Changes, and Notes description, and review handling |
 | [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 
 > [!NOTE]

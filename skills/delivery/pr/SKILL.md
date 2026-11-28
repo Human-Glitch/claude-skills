@@ -1,23 +1,23 @@
 ---
 name: pr
-description: Open, update, and finish pull requests: a small single-purpose change, a Conventional Commits title, a body with summary and test plan, and handling of checks and review. Use when opening a pull request, writing or changing its title or description, responding to review, or preparing to merge.
+description: Open, update, and finish pull requests: a small single-purpose change, a Conventional Commits title, a description with Summary, Changes, and Notes sections, and handling of checks and review. Use when opening a pull request, writing or changing its title or description, responding to review, or preparing to merge.
 ---
 
 # Pull Requests
 
 ## Overview
 
-A pull request is one reviewable change with a title that states it and a description that proves it works. Keep it small, honest about what was tested, and never merge it without being asked.
+A pull request is one reviewable change with a title that states it and a description that explains it. Keep it small, accurate about what it contains, and never merge it without being asked.
 
 ## Opening
 
 1. Confirm the branch has only the work for this change, follows `git`, and that the tests and typecheck pass.
 2. Push the branch and open the pull request against the default branch, only when the user or the workflow asks for it.
-3. Title it as a Conventional Commit: `type(scope): subject`. Squash merges and automated releases use the title as the commit message, so choose the type by the effect on users, following `git`.
-4. Write the description with these sections:
+3. Title it as a Conventional Commit: `type(scope): subject`, following `git` for the type and wording. Squash merges and automated releases use the title as the commit message, so choose the type by the effect on users.
+4. Write the description with these sections, in this order:
    - Summary: what changed and why, in a few bullets.
-   - Test plan: a checklist of what was run, such as the tests, typecheck, and validation, ticked only when it was run.
-   - Notes: risks, follow-ups, breaking changes, and linked issues, when there are any.
+   - Changes: the notable changes, grouped by area or file.
+   - Notes: risks, follow-ups, breaking changes, and linked issues. Include this section only when there is something to note.
 5. Open it as a draft when the work is not ready for review.
 6. Report the pull request URL.
 
