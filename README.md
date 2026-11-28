@@ -10,11 +10,20 @@
 [![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing)
+[Philosophy](#philosophy) · [Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing)
 
 </div>
 
 Skills are folders of instructions that an AI coding agent loads on demand, following the [Agent Skills](https://agentskills.io) format. This collection covers the whole engineering lifecycle: practices to follow, planning, development, and delivery. Each skill is a `SKILL.md` that your agent picks up when the task matches its description.
+
+## Philosophy
+
+Anyone with an idea should be able to build it the way an experienced engineer would. This suite packages an engineering skillset as skills your agent follows, so the person with the idea does not need to know the discipline to get the result.
+
+- **Ideas become plans.** Work starts from a roadmap and phased requirements, so what gets built is agreed before any code is written.
+- **Practice over improvisation.** Test-first development, simple designs, secure defaults, and observable systems are the default, not an afterthought.
+- **Small, checked steps.** Each phase is built in small slices, evaluated independently, gated by lint and tests, and committed once.
+- **Delivery is part of the job.** The same skills carry the work through the pipeline to release.
 
 ## Install
 
