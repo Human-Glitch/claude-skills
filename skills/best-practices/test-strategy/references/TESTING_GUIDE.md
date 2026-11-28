@@ -1,4 +1,4 @@
-Developer: # TESTING_GUIDE.md — Test Strategy
+# TESTING_GUIDE.md — Test Strategy
 
 > **Purpose:** Tests serve as **specifications** rather than code. They must be declarative, readable, and deterministic. This file documents the overall policy; concrete utilities reside in test setup files. Maintain realism by mocking **only external boundaries**.
 

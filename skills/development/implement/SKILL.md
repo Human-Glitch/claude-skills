@@ -34,14 +34,19 @@ Implement phases from a markdown plan in order. Each phase is built with `tdd`, 
    - Check off a criterion only after it is validated, during the slice that satisfies it.
    - Mark completed checklist items. Add notes only for blocking issues or deviations from the plan.
 
-6. Commit the phase.
-   - Commit only when every acceptance criterion is validated and checked off.
+6. Review the phase.
+   - Run `reviewer` on the phase once every criterion is checked off and before committing. Skip it for small changes that `tdd` exempts and for small revisions requested by the user.
+   - On a fail, fix the findings, uncheck any criterion reported as not met or unverifiable, validate it again, and rerun `reviewer`.
+   - Proceed to the commit only on a pass.
+
+7. Commit the phase.
+   - Commit only when every acceptance criterion is validated, checked off, and reviewed.
    - The commit must pass the `quality-gates` hook. Fix failures rather than bypassing it.
    - Include the plan name and phase identifier in the commit message.
    - Do not begin work on a later phase until the current one is committed.
    - Never batch phases into one commit unless the user explicitly overrides this.
 
-7. Continue or wrap up.
+8. Continue or wrap up.
    - Report the commit hash and proceed to the next phase if one remains, until the plan ends or the user requests a stop.
    - At the end, report what changed, what remains, and any blockers or open questions.
 

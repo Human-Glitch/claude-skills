@@ -1,0 +1,15 @@
+{
+  "name": "two-bit-foundry",
+  "description": "Plugins from TwoBitFoundry",
+  "owner": {
+    "name": "TwoBitFoundry",
+    "url": "https://github.com/TwoBitFoundry"
+  },
+  "plugins": [
+    {
+      "name": "ai-engineering-skills",
+      "source": "./",
+      "description": "Engineering skills for AI coding agents: planning, test-driven development, debugging, security, observability, scaling, and delivery best practices."
+    }
+  ]
+}
