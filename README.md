@@ -92,6 +92,7 @@ Skills are grouped by purpose and listed alphabetically within each group.
 | [code-first-migrations](skills/best-practices/code-first-migrations) | Models as the schema source, with forward-only migrations |
 | [code-principles](skills/best-practices/code-principles) | KISS, YAGNI, separation of concerns, and inversion of control |
 | [containerization-strategy](skills/best-practices/containerization-strategy) | Docker Compose local development and image security |
+| [convention-over-configuration](skills/best-practices/convention-over-configuration) | Stack defaults and conventions first, with configuration only for deviations that a requirement demands |
 | [observability](skills/best-practices/observability) | OpenTelemetry logging, metrics, tracing, and health checks |
 | [scaling-strategy](skills/best-practices/scaling-strategy) | What to scale and when, scoped by level |
 | [security](skills/best-practices/security) | Input validation, safe data access, and secret scanning |
