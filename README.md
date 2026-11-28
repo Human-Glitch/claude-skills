@@ -10,26 +10,54 @@
 [![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Install](#install) · [Skills](#skills) · [Publishing](#publishing)
+[Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing) · [Publishing](#publishing)
 
 </div>
 
+Skills are folders of instructions that an AI coding agent loads on demand, following the [Agent Skills](https://agentskills.io) format. This collection covers the whole engineering lifecycle: practices to follow, planning, development, and delivery. Each skill is a `SKILL.md` that your agent picks up when the task matches its description.
+
 ## Install
 
-**Claude**
+Install through one route per agent. Installing the same skills twice duplicates them.
+
+<details>
+<summary><strong>Claude</strong></summary>
 
 ```text
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
 /plugin install ai-engineering-skills@two-bit-foundry
 ```
 
-**OpenAI**
+The plugin updates when a new version is released.
+
+</details>
+
+<details>
+<summary><strong>OpenAI</strong></summary>
 
 Install `ai-engineering-skills` from the plugin directory in ChatGPT or Codex once it is listed.
 
-**Manual**
+</details>
 
-Copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`.
+<details>
+<summary><strong>Any other agent</strong></summary>
+
+Copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
+
+</details>
+
+## Workflow
+
+The skills compose. Your agent checks for a matching skill before each task, and the skills hand off to each other:
+
+1. **[product-roadmap](skills/planning/product-roadmap)** scopes the product and organizes the work into lifecycle milestones.
+2. **[prd](skills/planning/prd)** breaks a milestone into phases, each saved in `docs/`.
+3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
+4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
+5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed.
+6. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
+
+**[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up. The best practices skills apply throughout.
 
 ## Skills
 
@@ -75,6 +103,35 @@ Skills are grouped by purpose and listed alphabetically within each group.
 
 > [!NOTE]
 > The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement` runs once per phase before the commit.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`skills/`](skills) | Every skill, grouped into `best-practices`, `planning`, `development`, and `delivery` |
+| [`.claude-plugin/`](.claude-plugin) | The Claude plugin and marketplace manifests |
+| [`scripts/`](scripts) | The build that flattens the skills into the OpenAI package |
+| [`tests/`](tests) | Tests for the build and the release configuration |
+
+A skill is a folder with a `SKILL.md`. Only `name` and `description` are required in its frontmatter:
+
+```markdown
+---
+name: my-skill
+description: What the skill does and when the agent should use it.
+---
+
+# My Skill
+
+Instructions the agent follows.
+```
+
+## Contributing
+
+1. Fork the repository and create a branch.
+2. Add or change a skill under the matching folder in `skills/`.
+3. Run `bun run test` and `bun run typecheck`.
+4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/) title, such as `feat: add a skill` or `fix: clarify a skill`. A check validates the title.
 
 ## Publishing
 
