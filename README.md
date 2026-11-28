@@ -19,6 +19,7 @@ Personal Claude Code skills, grouped by purpose.
 | test-strategy | Boundary-only testing policy with given/when/then test names |
 | code-first-migrations | Models as the schema source, with forward-only migrations |
 | containerization-strategy | Docker Compose local development and image security |
+| observability | OpenTelemetry logging, metrics, tracing, and health checks |
 
 ## Delivery
 
