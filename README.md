@@ -18,10 +18,11 @@ Skills are folders of instructions that an AI coding agent loads on demand, foll
 
 ## Philosophy
 
-Anyone with an idea should be able to build it the way an experienced engineer would. This suite packages an engineering skillset as skills your agent follows, so a person with an idea does not need to master a discipline to get a good result.
+Anyone with an idea should be able to build the kind of application their needs call for, without overcomplicating it from the start. This suite packages an engineering skillset as skills your agent follows, so a person with an idea does not need to master a discipline to get a good result.
 
-- **Ideas become plans.** Work starts from a roadmap and phased requirements, so what gets built is agreed before any code is written.
-- **Practice over improvisation.** Test-first development, simple designs, secure defaults, and observable systems are the default, not an afterthought.
+- **Start simple.** Work begins at a proof of concept and grows through lifecycle milestones. KISS and YAGNI keep the design to what the current stage needs, and scaling is scoped by level.
+- **Ideas become plans.** A roadmap and phased requirements settle what gets built before any code is written.
+- **Practice over improvisation.** Test-first development, secure defaults, and observable systems are the default, not an afterthought.
 - **Small, checked steps.** Each phase is built in small slices, evaluated independently, gated by lint and tests, and committed once.
 - **Delivery is part of the job.** The same skills carry the work through the pipeline to release.
 
