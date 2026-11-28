@@ -23,5 +23,6 @@ Personal Claude Code skills, grouped by purpose.
 | Skill | Purpose |
 |---|---|
 | cicd | GitHub Actions pipeline stages, deploy, and release |
+| quality-gates | Pre-commit hook that applies lint and runs related tests |
 
 To use a skill, copy its folder into `~/.agents/skills/`.
