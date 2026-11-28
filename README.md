@@ -42,7 +42,7 @@ Engineering skills for AI coding agents, grouped by purpose.
 
 ## Install
 
-Claude Code:
+Claude:
 
 ```bash
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
