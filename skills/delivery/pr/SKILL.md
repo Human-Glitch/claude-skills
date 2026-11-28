@@ -22,7 +22,5 @@ Standard pull request practice applies, and the agent and CI already handle push
 
 - Open or push a pull request only when the user or the workflow asks for it.
 - Merge only when the user asks. Before a squash merge, confirm the commit title is the Conventional Commit intended for the release.
-- Never merge, approve, or close a pull request on your own initiative.
 - Do not force-push over a branch that is under review unless the user asks.
 - Never put secrets or personal data in the title, description, or comments.
-- Add no comments.
