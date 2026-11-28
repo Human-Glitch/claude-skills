@@ -1,9 +1,9 @@
 ---
-name: pr
+name: pr-format
 description: Pull request preferences: a Conventional Commits title, a description with Summary, Changes, and Notes sections, and merge rules. Use when opening a pull request, writing or changing its title or description, or preparing to merge.
 ---
 
-# Pull Requests
+# PR Format
 
 ## Overview
 
