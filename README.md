@@ -26,6 +26,7 @@ Personal Claude Code skills, grouped by purpose.
 | code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
 | code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | security | Input validation, safe data access, and secret scanning |
+| scaling-strategy | What to scale and when, scoped by level |
 | auth | JWT bearer authentication, authorization, and frontend credential storage |
 
 ## Delivery
