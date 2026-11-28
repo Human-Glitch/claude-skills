@@ -1,4 +1,4 @@
-Developer: # TESTING_GUIDE.md — Testing Strategy
+Developer: # TESTING_GUIDE.md — Test Strategy
 
 > **Purpose:** Tests serve as **specifications** rather than code. They must be declarative, readable, and deterministic. This file documents the overall policy; concrete utilities reside in test setup files. Maintain realism by mocking **only external boundaries**.
 
@@ -7,21 +7,19 @@ Developer: # TESTING_GUIDE.md — Testing Strategy
 ## Definitions
 
 - **Boundary:** Any system outside the unit under test that crosses process, host, or time domains (e.g., network calls, clocks/timers, randomness/IDs, filesystem/OS, database/queue/bus, browser APIs).
-- **Test double:** A general, framework-agnostic substitute (mock, stub, fake, spy). Employ any provided by your stack; follow the *how* outlined in this policy, not the *which*.
-
----
-
-**Begin with a concise checklist (3-7 bullets) of what you will do before implementing or updating tests; keep items conceptual, not implementation-level.**
+- **Mock:** A substitute for an external boundary, created only with the testing framework's mocking tools. Hand-written doubles, fakes, and stubs are never allowed.
 
 ---
 
 ## House Rules
 
-- **Boundary-only mocking:** Double only at the boundary; for integration tests, domain and service logic should remain real. Internal methods should **never** be stubbed to pass tests.
-- **Prioritize determinism:** Use real timers if possible; freeze and **restore** only to control time. Seed random values and isolate environments.
+- **Boundary-only mocking:** Test with real code. Mock only external boundaries, using the framework's mocking tools. Never write test doubles, fakes, or stubs, and never stub internal methods to pass tests.
+- **Prioritize determinism:** Control time with the framework's fake timers and always advance them programmatically; never sleep or wait on real time. **Restore** real timers after each test. Seed random values and isolate environments.
 - **Assert outcomes, not internals:** Confirm observable behaviors from a user/client perspective (UI, HTTP responses, CLI output), not private method calls.
 - **Small, focused tests:** Test names should always use given when then convention. Use minimal setup, one behavior per test, and clear failure messages.
-- **Use the codebase's testing framework:** Always use a testing framework appropriate for the codebase(s). For behavioral testing, use the appropriate framework tool. If it is not available, add it rather than inventing a new one.
+- **Use the codebase's testing framework:** Always use a testing framework appropriate for the codebase(s). For UI tests, use the codebase's UI testing tool. If there is none, add the standard one for the stack rather than inventing a new one.
+- **Test location:** Place tests in the existing tests folder, never inline with source code.
+- **No scripts:** Never write scripts to run, generate, or support tests. Use the codebase's own language and the testing framework's built-in tools: its runner, fixtures, setup files, and mocking facilities.
 - **Tests are NOT code:** Avoid adding control flow or abstractions needing their own tests. Prefer explicit steps and declarative fixtures.
 - **Prefer updating existing tests:** Always review and extend current tests before adding new ones. New tests are only created to address a proven gap in coverage.
 - **No backward compatibility by default:** Do **not** introduce compatibility shims, dual assertions, or legacy fixtures unless **explicitly requested** and time-limited (see Compatibility Policy).
@@ -33,10 +31,6 @@ Developer: # TESTING_GUIDE.md — Testing Strategy
 3. **Evolve fixtures/contracts:** Update or variant existing fixtures and schemas/contracts alongside behavior changes.
 4. **Demonstrate coverage gaps for new tests:** Write new tests only when testing new behavior (new boundary, new public interface, or orthogonal concern) or if clean extension to an existing spec isn't feasible.
 5. **Avoid unnecessary churn:** Only rename or split suites when it improves clarity or coverage. Preserve test history and intent.
-
----
-
-**After each code or test edit, validate the result in 1-2 lines and either proceed or self-correct if validation fails or coverage requirements aren't satisfied.**
 
 ---
 
@@ -60,24 +54,34 @@ Developer: # TESTING_GUIDE.md — Testing Strategy
 
 There are three kinds of test that we care about:
 - Unit tests: tests that only test business logic for product, not app frameworks or guards
-- Integration tests: tests that test the functionality of a problem domain, max 1-3 scenarios if warranted -- positive, negative, and positive variations
-- Behavioral tests: Tests that simulate the user journey and possible interactions they have with the app. These are the only kind of UI tests allowed.
+- Integration tests: tests that test the functionality of a problem domain
+- Behavioral tests (UI tests): component-level interaction tests that simulate key user behaviors that must always work, run with the codebase's UI testing tool. They may cover business logic, but never visual validation. These are the only kind of UI tests allowed.
 
 Other kinds of tests are banned:
-- Smoke tests
-- UI tests
 - App guard tests
-- E2E tests
 
-For integration tests, double **only** external boundaries; internal domain/services should be authentic.
+E2E tests, smoke tests, and CI/CD work are out of scope for this guide. Defer them to cicd.
+
+### Unit and Integration Tests
+
+Every rule in this guide applies to both unit and integration tests unless a rule says otherwise.
+
+### Integration Test Restrictions
+
+Integration tests are heavy and can slow down development, so they carry extra restrictions:
+- Allowed but limited to three scenarios per problem domain: one positive, one negative, and one alternate positive.
+- Cover any additional cases with unit tests.
+- Add an integration test only when a unit test cannot cover the behavior.
+- Use real code throughout; mock **only** external boundaries, with the framework's mocking tools.
+- Keep setup light and fast; apply schema once per suite, not per test.
 
 ## Boundary Policy (Generic & Nuanced)
 
 - **Inbound interfaces (what you expose):** Interact only through public surfaces (HTTP endpoint, CLI, UI). Never bypass routing, middleware, or state layers.
 - **Outbound networks (3rd-party APIs):** Mock at the HTTP/transport boundary. Unmocked/unknown calls **fail** by default. Set clear call expectations (method/path, body, call count/order if needed, response, status).
-- **First-party stateful dependencies (DB/queue/cache):** For integration, favor **real, ephemeral** instances (containerized or in-memory with faithful behavior). Fakes must fully model transactions, constraints, timeouts, errors. Clear state between tests.
-- **Filesystem/OS:** Only double access to files/OS unless they’re directly under test. Avoid reliance on developer machine specifics.
-- **Time & timers:** Freeze only for time-sensitive assertions; otherwise use real timers to prevent deadlocks. Always restore real time.
+- **Databases and other stateful dependencies (DB/queue/cache):** Never use external instances, including real servers and containers. Use ephemeral mock databases through the testing framework. Model only the database behavior under test; never hand-write a fake. Clear state between tests.
+- **Filesystem/OS:** Only mock access to files/OS unless they’re directly under test. Avoid reliance on developer machine specifics.
+- **Time & timers:** Always use the framework's fake timers and advance them programmatically. Never sleep, wait on real time, or poll. Always restore real timers.
 - **Randomness/IDs:** Inject seeds or fixed values. Never depend on ambient randomness.
 
 ## Test Data Fixtures (Boundary Responses)
@@ -85,43 +89,43 @@ For integration tests, double **only** external boundaries; internal domain/serv
 - **Canonical and variants:** Keep one base fixture per operation; add variants (empty, partial, edge dates, errors, rate-limited). Use predictable names: `<resource>.<operation>.<variant>.json`.
 - **Logic-free factories:** Builders may deep-clone and override defaults. No branches or loops; deterministic (seeded if needed).
 - **Protocol fidelity:** Include status codes and relevant headers (`ETag`, pagination, `Retry-After`, content type, cache hints) when needed.
-- **Enforce schema:** Validate fixtures against API/contract schemas in CI; fail on drift.
+- **Enforce schema:** Validate fixtures against API/contract schemas; fail on drift.
 - **Prevent fixture mutation:** Do not mutate shared fixtures. Always clone fixtures before changes. Prefer JSON for easy review and generate large instances via builders.
 - **No real PII/creds:** Fixtures must use synthetic data.
 - **Atomic versioning:** Update fixtures at the same time as contract changes.
 
 ## Interaction & Selection (Behavioral)
 
-- Applies only to behavioral tests. Interact via user-driven events and accessible selectors (roles/labels). Stable test IDs are for non-semantic states. Assert **end states** only; ignore transitions/animations.
+- Applies only to behavioral (UI) tests, which are component-level interaction tests covering only key user behaviors that must always work. They may cover business logic, but never visual validation such as screenshots, visual regression, layout, or styling. Interact via user-driven events and accessible selectors (roles/labels). Stable test IDs are for non-semantic states. Assert **end states** only; ignore transitions/animations.
 
 ## Mock Usage & Hygiene
 
-- Define test doubles in local test or suite setup. Do not share mocks globally across suites.
+- Define mocks in local test or suite setup. Do not share mocks globally across suites.
 - **Return appropriate fixtures** from mocks and select variants as needed within tests.
 - Any unexpected call causes a **test failure**.
-- **Always teardown/restore** all doubles, timers, environment variables, and globals after each test.
+- **Always teardown/restore** all mocks, timers, environment variables, and globals after each test.
 - Defaults should be minimal; prefer explicit per-test configuration. Avoid hidden logic in global setup.
 - **Revise existing mocks/fixtures** rather than introducing new ones unless modeling a new, unique boundary.
 
 ## Data & Environment Management
 
-- **Strict isolation:** Each test must run against a clean DB/queue (transaction rollback, truncation, or fresh container). No shared state.
-- **Efficient migrations:** Schema should be applied per test session or suite. Cache container images whenever possible.
-- **Parallel-friendly:** Shard databases/ports; never use global locks.
+- **Strict isolation:** Each test must run against a clean DB/queue (transaction rollback, truncation, or a fresh in-memory instance). No shared state.
+- **Efficient migrations:** Schema should be applied per test session or suite.
+- **Parallel-friendly:** Give each worker its own mock database; never use global locks.
 
-## CI Requirements
+## Suite Requirements
 
-- **No external network:** All outbound calls are intercepted by doubles.
-- Use deterministic randomness and timer rules; results must be identical on macOS and CI.
-- Test suites manipulating time must **revert to real time** after completion.
-- Enforce budget limits (timeouts per test/suite); track and report flaky tests.
+- **No external network:** All outbound calls are intercepted by framework mocks.
+- Use deterministic randomness and timer rules; results must be identical across environments.
+- Test suites using fake timers must **restore real timers** after completion.
+- Enforce timeouts per test and per suite.
 - **Coverage:** Prioritize quality over quantity. Avoid overlapping/redundant tests.
 
 ## Contract Testing (Optional)
 
-- For separately deployed clients/providers, maintain machine-verifiable contracts. Validate consumers with provider doubles locally; verify contracts in provider CI for breaking change prevention.
+- For separately deployed clients/providers, maintain machine-verifiable contracts. Validate consumers against framework mocks of the provider locally.
 
 ## Implementation Notes (Non-Binding)
 
-- Any mocking framework is permitted if it supports boundary doubling, strict unhandled-I/O fail-fast, clock control, per-test isolation, and schema validation hooks.
-- This policy file must remain **code-free**. Place all setup scripts, adapters, and fixtures in dedicated test utilities.
+- Any mocking framework is permitted if it supports boundary mocking, strict unhandled-I/O fail-fast, clock control, per-test isolation, and schema validation hooks.
+- This policy file must remain **code-free**. Place all setup, adapters, and fixtures in the framework's own setup files and dedicated test utilities.
