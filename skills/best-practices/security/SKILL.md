@@ -1,30 +1,39 @@
 ---
 name: security
-description: Apply input validation, authentication and authorization, and secret scanning when writing or reviewing code. Use when handling external input, protecting endpoints or data, managing sessions, or checking that secrets are not committed.
+description: Apply input validation, safe data access, and secret scanning when writing or reviewing code. Use when handling external input, querying data, or checking that secrets are not committed.
 ---
 
 # Security
 
 ## Overview
 
-Treat all external input as untrusted, check identity and permission on every protected action, and keep secrets out of the repository. This skill states strategy and does not prescribe tools.
+Treat all external input as untrusted, keep data access behind a service boundary, and keep secrets out of the repository. This skill states strategy and does not prescribe tools. Authentication, authorization, and credential storage are covered by `auth`.
+
+Input validation, parameterized queries, no direct database access, and secret handling apply at every level. The sensitive data rules scale with the classification of the data, which `auth` maps to a minimum auth level.
 
 ## Input validation
 
 - Validate every external input at the boundary where it enters, before it reaches business logic. Inputs include request bodies, parameters, headers, files, and responses from external services.
-- Define the allowed shape, type, length, and range, and reject anything else. Prefer allow lists over deny lists.
-- Never build queries, commands, or paths by concatenating input. Use parameterized queries and the stack's safe APIs.
+- Validate with the stack's validation framework, not hand-written checks. Declare the rules on the input models or schemas, such as required, type, length, range, and format, and let the framework validate automatically before the request reaches business logic, as model validation attributes do in C#.
+- Reject any input that fails validation before it is processed. Prefer allow lists over deny lists.
+- Keep validation rules with the models, following `code-conventions`. Do not repeat them in controllers or services.
+- Database queries must only use parameterized functions or the stack's query builder, with input passed as parameters. Never build a query by concatenating or interpolating input, so injected input can never alter the query.
+- Never build commands or paths by concatenating input. Use the stack's safe APIs.
 - Encode output for the context it is rendered in.
 - Return a generic error for rejected input and follow `observability` for what is logged.
 
-## Authentication and authorization
+## Data access
 
-- Authenticate every request to a protected resource. Deny by default.
-- Check authorization on the server for every action and every resource, including ownership. Never rely on the client.
-- Use the stack's established authentication mechanism. Do not write custom cryptography or password handling.
-- Store passwords only as salted hashes made with a slow, purpose-built algorithm.
-- Give sessions and tokens a limited lifetime, and invalidate them on logout.
-- Grant each role and service the least privilege it needs.
+- The frontend never accesses the database directly, and database credentials never reach it.
+- The frontend reaches data only through edge compute behind a service boundary or through a dedicated backend. Both validate input and enforce authentication and authorization as defined in `auth`.
+
+## Sensitive data
+
+- Classify data as non-sensitive, personally identifiable information (PII), or protected health information (PHI) and other regulated data. Treat the application at the highest classification it holds.
+- Collect and keep only the sensitive data the requirement needs, and delete it when it is no longer needed.
+- Encrypt sensitive data in transit and at rest.
+- Never put PII or PHI in URLs, logs, error messages, or analytics. Scrub it from payloads as `observability` requires.
+- Use synthetic data for development and tests. Never copy real PII or PHI into them.
 
 ## Secret scanning
 
@@ -36,9 +45,9 @@ Treat all external input as untrusted, check identity and permission on every pr
 
 ## Workflow
 
-1. Identify the external inputs and protected resources in the change.
+1. Identify the external inputs and data access in the change.
 2. Add validation at each boundary.
-3. Add authentication and authorization checks to each protected action.
+3. Confirm queries are parameterized, the frontend has no direct database access, and sensitive data is handled as required.
 4. Confirm no secrets are present in the change.
 5. Check that errors expose no sensitive detail.
 
@@ -46,5 +55,6 @@ Treat all external input as untrusted, check identity and permission on every pr
 
 - Never trust the client.
 - Never expose sensitive information in a response, log, or error.
+- Follow `auth` for who may access sensitive data.
 - Follow `code-conventions` for where security code lives.
 - Add no comments.
