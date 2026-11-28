@@ -48,16 +48,26 @@ Copy a skill folder, such as `skills/development/tdd`, into your agent's skills 
 
 ## Workflow
 
-The skills compose. Your agent checks for a matching skill before each task, and the skills hand off to each other:
+The skills compose. Your agent checks for a matching skill before each task, and the skills hand off to each other.
+
+### Planning
 
 1. **[product-roadmap](skills/planning/product-roadmap)** scopes the product and organizes the work into lifecycle milestones.
 2. **[prd](skills/planning/prd)** breaks a milestone into phases, each saved in `docs/`.
+
+### Development
+
 3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
 4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
 5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed.
+
+**[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
+
+### Delivery
+
 6. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
 
-**[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up. The best practices skills apply throughout.
+The best practices skills apply throughout.
 
 ## Skills
 
