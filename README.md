@@ -14,6 +14,8 @@ Personal Claude Code skills, grouped by purpose.
 | Skill | Purpose |
 |---|---|
 | implement | Implement plan phases with strict TDD and one commit per phase |
+| code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
+| code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | test-strategy | Boundary-only testing policy with given/when/then test names |
 
 To use a skill, copy its folder into `~/.agents/skills/`.

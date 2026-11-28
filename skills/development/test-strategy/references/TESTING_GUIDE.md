@@ -19,7 +19,6 @@ Developer: # TESTING_GUIDE.md — Test Strategy
 - **Small, focused tests:** Test names should always use given when then convention. Use minimal setup, one behavior per test, and clear failure messages.
 - **Use the codebase's testing framework:** Always use a testing framework appropriate for the codebase(s). For UI tests, use the codebase's UI testing tool. If there is none, add the standard one for the stack rather than inventing a new one.
 - **Test location:** Place tests in the existing tests folder, never inline with source code.
-- **Added packages:** After adding a package, such as a missing test framework, upgrade it to the latest version with the stack's built-in tools.
 - **No scripts:** Never write scripts to run, generate, or support tests. Use the codebase's own language and the testing framework's built-in tools: its runner, fixtures, setup files, and mocking facilities.
 - **Tests are NOT code:** Avoid adding control flow or abstractions needing their own tests. Prefer explicit steps and declarative fixtures.
 - **Prefer updating existing tests:** Always review and extend current tests before adding new ones. New tests are only created to address a proven gap in coverage.

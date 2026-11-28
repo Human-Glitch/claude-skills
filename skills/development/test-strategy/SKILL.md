@@ -54,7 +54,6 @@ Integration tests are heavy and can slow down development, so they are allowed b
 - Do not write app guard tests.
 - Do not cover E2E tests, smoke tests, or CI/CD work; defer to another skill.
 - Place tests in the existing tests folder, never inline with source code.
-- After adding a package, such as a missing test framework, upgrade it to the latest version with the stack's built-in tools.
 - Write UI tests only as component-level interaction tests, and only for key user behaviors that must always work. They may cover business logic.
 - Never use UI tests for visual validation: no screenshots, visual regression, layout, or styling checks.
 - Never write scripts to run, generate, or support tests.
