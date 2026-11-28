@@ -17,6 +17,7 @@ Personal Claude Code skills, grouped by purpose.
 | code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
 | code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | test-strategy | Boundary-only testing policy with given/when/then test names |
+| code-first-migrations | Models as the schema source, with forward-only migrations |
 
 ## Delivery
 

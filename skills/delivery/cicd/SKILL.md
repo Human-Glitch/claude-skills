@@ -25,7 +25,7 @@ Build GitHub Actions workflows that check every change and move a single build t
 3. Do not use GitHub environments. Choose the deploy target in the workflow itself and deploy to production only from a version tag.
 4. Version releases with semantic versioning, tagged `vMajor.Minor.Fix`, such as `v1.2.3`. Increase Major for breaking changes, Minor for backward-compatible features, and Fix for bug fixes.
 5. Trigger a release from a version tag.
-6. Make rollback a manually dispatched workflow that redeploys a previous version.
+6. Make rollback a manually dispatched workflow that redeploys a previous version. Rollback never reverts the database schema; migrations stay compatible with the previous version.
 
 ## Rules
 

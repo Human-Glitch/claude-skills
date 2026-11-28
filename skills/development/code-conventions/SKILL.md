@@ -22,6 +22,7 @@ Scaffold projects with a consistent folder structure for their type, and apply t
 - `services`: business logic.
 - `clients`: service clients for external services.
 - `providers`: data providers for data access.
+- `migrations`: generated database migrations, created when the project needs them.
 - `models`: data shapes.
 - `context`: request and application context.
 - `utilities`: small generic helpers.
