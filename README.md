@@ -18,7 +18,7 @@ Skills are folders of instructions that an AI coding agent loads on demand, foll
 
 ## Philosophy
 
-Anyone with an idea should be able to build it the way an experienced engineer would. This suite packages an engineering skillset as skills your agent follows, so the person with the idea does not need to know the discipline to get the result.
+Anyone with an idea should be able to build it the way an experienced engineer would. This suite packages an engineering skillset as skills your agent follows, so a person with an idea does not need to master a discipline to get a good result.
 
 - **Ideas become plans.** Work starts from a roadmap and phased requirements, so what gets built is agreed before any code is written.
 - **Practice over improvisation.** Test-first development, simple designs, secure defaults, and observable systems are the default, not an afterthought.
