@@ -13,17 +13,19 @@ Personal Claude Code skills, grouped by purpose.
 
 | Skill | Purpose |
 |---|---|
-| implement | Implement plan phases with strict TDD and one commit per phase |
-| test-strategy | Boundary-only testing policy with given/when/then test names |
-| code-first-migrations | Models as the schema source, with forward-only migrations |
-| containerization-strategy | Docker Compose local development and image security |
-| observability | OpenTelemetry logging, metrics, tracing, and health checks |
+| implement | Implement plan phases using tdd with one commit per phase |
+| tdd | Red-green-refactor cycles over small slices, following test-strategy |
+| debugging | Reproduce, isolate the root cause, and fix with tdd |
 
 ## Best practices
 
 | Skill | Purpose |
 |---|---|
 | code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
+| test-strategy | Boundary-only testing policy with given/when/then test names |
+| containerization-strategy | Docker Compose local development and image security |
+| code-first-migrations | Models as the schema source, with forward-only migrations |
+| observability | OpenTelemetry logging, metrics, tracing, and health checks |
 | code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | security | Input validation, safe data access, and secret scanning |
 | scaling-strategy | What to scale and when, scoped by level |
