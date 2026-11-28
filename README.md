@@ -2,36 +2,36 @@
 
 Engineering skills for AI coding agents, grouped by purpose.
 
+## Best practices
+
+| Skill | Purpose |
+|---|---|
+| auth | JWT bearer authentication, authorization, and frontend credential storage |
+| code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
+| code-first-migrations | Models as the schema source, with forward-only migrations |
+| code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
+| containerization-strategy | Docker Compose local development and image security |
+| observability | OpenTelemetry logging, metrics, tracing, and health checks |
+| scaling-strategy | What to scale and when, scoped by level |
+| security | Input validation, safe data access, and secret scanning |
+| test-strategy | Boundary-only testing policy with given/when/then test names |
+
 ## Planning
 
 | Skill | Purpose |
 |---|---|
-| product-roadmap | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
 | prd | Break a plan or roadmap milestone into phase PRDs in `docs/` |
+| product-roadmap | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
 
 ## Development
 
 | Skill | Purpose |
 |---|---|
-| implement | Implement plan phases using tdd with one commit per phase |
-| tdd | Red-green-refactor cycles over small slices, following test-strategy |
 | debugging | Reproduce, isolate the root cause, and fix with tdd |
+| implement | Implement plan phases using tdd with one commit per phase |
 | refactor | Behavior-preserving restructuring in small green steps, one commit per refactor |
 | reviewer | Independent read-only phase review, run by implement before each commit |
-
-## Best practices
-
-| Skill | Purpose |
-|---|---|
-| code-conventions | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
-| test-strategy | Boundary-only testing policy with given/when/then test names |
-| containerization-strategy | Docker Compose local development and image security |
-| code-first-migrations | Models as the schema source, with forward-only migrations |
-| observability | OpenTelemetry logging, metrics, tracing, and health checks |
-| code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
-| security | Input validation, safe data access, and secret scanning |
-| scaling-strategy | What to scale and when, scoped by level |
-| auth | JWT bearer authentication, authorization, and frontend credential storage |
+| tdd | Red-green-refactor cycles over small slices, following test-strategy |
 
 ## Delivery
 
@@ -39,6 +39,10 @@ Engineering skills for AI coding agents, grouped by purpose.
 |---|---|
 | cicd | GitHub Actions pipeline stages, deploy, and release |
 | quality-gates | Pre-commit hook that applies lint and runs related tests |
+
+## Agents
+
+This plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent reviewer is the `reviewer` skill in Development, which `implement` runs once per phase before the commit.
 
 ## Install
 
