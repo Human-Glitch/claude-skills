@@ -18,4 +18,10 @@ Personal Claude Code skills, grouped by purpose.
 | code-principles | KISS, YAGNI, separation of concerns, and inversion of control |
 | test-strategy | Boundary-only testing policy with given/when/then test names |
 
+## Delivery
+
+| Skill | Purpose |
+|---|---|
+| cicd | GitHub Actions pipeline stages, deploy, and release |
+
 To use a skill, copy its folder into `~/.agents/skills/`.
