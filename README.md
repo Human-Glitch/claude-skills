@@ -16,4 +16,4 @@ Personal Claude Code skills, grouped by purpose.
 | implement | Implement plan phases with strict TDD and one commit per phase |
 | test-strategy | Boundary-only testing policy with given/when/then test names |
 
-To use a skill, copy its folder into `~/.claude/skills/`.
+To use a skill, copy its folder into `~/.agents/skills/`.
