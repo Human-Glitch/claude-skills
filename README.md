@@ -75,7 +75,7 @@ The skills compose. Your agent checks for a matching skill before each task, and
 
 ### Delivery
 
-6. **[pr](skills/delivery/pr)** opens the branch as a small, well-described pull request.
+6. **[pr](skills/delivery/pr)** opens the branch as a pull request with a Conventional Commits title.
 7. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
 
 The best practices skills apply throughout.
@@ -122,7 +122,7 @@ Skills are grouped by purpose and listed alphabetically within each group.
 |---|---|
 | [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
 | [git](skills/delivery/git) | Branch naming, Conventional Commits, small commits, and rules that protect history and hooks |
-| [pr](skills/delivery/pr) | Small pull requests with a Conventional Commits title, a Summary, Changes, and Notes description, and review handling |
+| [pr](skills/delivery/pr) | Conventional Commits titles, a Summary, Changes, and Notes description, and merge rules |
 | [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 
 > [!NOTE]
