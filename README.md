@@ -51,6 +51,16 @@ Claude Code:
 
 Manual: copy a skill folder into `~/.agents/skills/`.
 
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version lives in `.claude-plugin/plugin.json`, and the OpenAI build reads it from there. Installed Claude users only receive updates when the version changes, so bump it for every release.
+
+- Major: a skill is removed or renamed, or its workflow changes in a way that breaks how it is used.
+- Minor: a new skill, or a new capability in an existing skill.
+- Patch: wording fixes and clarifications that do not change behavior.
+
+GitHub Actions runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`. To release, set the new version in `.claude-plugin/plugin.json`, commit, and push a matching `v<version>` tag. That tag runs the release workflow, which checks the tag matches the manifest version, then publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI.
+
 ## Publishing
 
 - Claude: `claude plugin validate . --strict`, then submit at https://claude.ai/directory/manage.
