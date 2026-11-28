@@ -1,6 +1,6 @@
-# claude-skills
+# ai-engineering-skills
 
-Personal Claude Code skills, grouped by purpose.
+Engineering skills for AI coding agents, grouped by purpose.
 
 ## Planning
 
@@ -16,6 +16,8 @@ Personal Claude Code skills, grouped by purpose.
 | implement | Implement plan phases using tdd with one commit per phase |
 | tdd | Red-green-refactor cycles over small slices, following test-strategy |
 | debugging | Reproduce, isolate the root cause, and fix with tdd |
+| refactor | Behavior-preserving restructuring in small green steps, one commit per refactor |
+| reviewer | Independent read-only phase review, run by implement before each commit |
 
 ## Best practices
 
@@ -38,10 +40,29 @@ Personal Claude Code skills, grouped by purpose.
 | cicd | GitHub Actions pipeline stages, deploy, and release |
 | quality-gates | Pre-commit hook that applies lint and runs related tests |
 
-## Agents
+## Install
 
-| Agent | Purpose |
-|---|---|
-| reviewer | Independent read-only review of acceptance criteria and best practices |
+Claude:
 
-To use a skill, copy its folder into `~/.agents/skills/`. To use an agent, copy its file into `~/.agents/agents/`.
+```bash
+/plugin marketplace add TwoBitFoundry/ai-engineering-skills
+/plugin install ai-engineering-skills@two-bit-foundry
+```
+
+Manual: copy a skill folder into `~/.agents/skills/`.
+
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version lives in `.claude-plugin/plugin.json`, and the OpenAI build reads it from there. Installed Claude users only receive updates when the version changes, so bump it for every release.
+
+- Major: a skill is removed or renamed, or its workflow changes in a way that breaks how it is used.
+- Minor: a new skill, or a new capability in an existing skill.
+- Patch: wording fixes and clarifications that do not change behavior.
+
+GitHub Actions runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`. To release, set the new version in `.claude-plugin/plugin.json`, commit, and push a matching `v<version>` tag. That tag runs the release workflow, which checks the tag matches the manifest version, then publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI.
+
+## Publishing
+
+- Claude: `claude plugin validate . --strict`, then submit at https://claude.ai/directory/manage.
+- OpenAI: `node scripts/build-openai.mjs` builds `dist/ai-engineering-skills-openai.zip` (skills flattened), then upload it as a Skills only plugin at https://platform.openai.com/plugins.
+- Tests: `node --test tests/`.
