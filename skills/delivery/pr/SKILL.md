@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Pull request preferences: a Conventional Commits title, a description with Summary, Changes, and Notes sections, one purpose per pull request, and merge rules. Use when opening a pull request, writing or changing its title or description, or preparing to merge.
+description: Pull request preferences: a Conventional Commits title, a description with Summary, Changes, and Notes sections, and merge rules. Use when opening a pull request, writing or changing its title or description, or preparing to merge.
 ---
 
 # Pull Requests
@@ -16,7 +16,6 @@ Standard pull request practice applies, and the agent and CI already handle push
   - Summary: what changed and why, in a few bullets.
   - Changes: the notable changes, grouped by area or file.
   - Notes: risks, follow-ups, breaking changes, and linked issues. Include this section only when there is something to note.
-- Keep each pull request to one purpose. Split unrelated changes into separate pull requests.
 - Update the title and description when the scope changes, so they match what will be merged.
 
 ## Rules
