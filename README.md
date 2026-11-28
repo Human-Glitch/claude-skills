@@ -53,13 +53,20 @@ Manual: copy a skill folder into `~/.agents/skills/`.
 
 ## Versioning
 
-This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The version lives in `.claude-plugin/plugin.json`, and the OpenAI build reads it from there. Installed Claude users only receive updates when the version changes, so bump it for every release.
+This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and releases itself from commit messages with [semantic-release](https://github.com/semantic-release/semantic-release). Installed Claude users only receive updates when the version changes, so every release matters.
 
-- Major: a skill is removed or renamed, or its workflow changes in a way that breaks how it is used.
-- Minor: a new skill, or a new capability in an existing skill.
-- Patch: wording fixes and clarifications that do not change behavior.
+Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/). A workflow checks the pull request title.
 
-GitHub Actions runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`. To release, set the new version in `.claude-plugin/plugin.json`, commit, and push a matching `v<version>` tag. That tag runs the release workflow, which checks the tag matches the manifest version, then publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI.
+- `fix:` bumps the patch version, for wording fixes and clarifications that do not change behavior.
+- `feat:` bumps the minor version, for a new skill or a new capability in an existing skill.
+- `feat!:` or a `BREAKING CHANGE:` footer bumps the major version, for a removed or renamed skill, or a workflow change that breaks how a skill is used.
+- `docs:`, `chore:`, `test:`, `ci:`, and `refactor:` do not trigger a release.
+
+On every push to `main`, the release workflow works out the next version from the commits since the last release. When there is one, it updates the version in `.claude-plugin/plugin.json` and `package.json`, builds the OpenAI package, commits the bump with `[skip ci]`, tags `v<version>`, and publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI. The first release is `1.0.0`.
+
+The workflow pushes the version commit with the organization secret `SEMANTIC_RELEASE_TOKEN`, a fine-grained token with Contents read and write access to this repository. The token's owner must be allowed to bypass the review rule on `main`.
+
+CI runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`.
 
 ## Publishing
 
