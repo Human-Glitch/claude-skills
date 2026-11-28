@@ -1,6 +1,6 @@
 {
   "name": "ai-engineering-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Engineering skills for AI coding agents: planning, test-driven development, debugging, security, observability, scaling, and delivery best practices.",
   "author": {
     "name": "TwoBitFoundry",
