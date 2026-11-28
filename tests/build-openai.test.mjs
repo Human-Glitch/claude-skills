@@ -33,8 +33,8 @@ function makeRepo(skills, { agents = true } = {}) {
     writeFileSync(join(root, "agents", "reviewer.md"), "agent");
   }
   mkdirSync(join(root, "assets"), { recursive: true });
-  writeFileSync(join(root, "assets", "logo.svg"), "<svg/>");
-  writeFileSync(join(root, "assets", "icon.svg"), "<svg/>");
+  writeFileSync(join(root, "assets", "logo.png"), "png");
+  writeFileSync(join(root, "assets", "icon.png"), "png");
   return root;
 }
 
@@ -92,8 +92,8 @@ test("given the claude manifest, when built, then plugin.json carries version an
   assert.equal(manifest.skills, undefined);
   const iface = manifest.extensions["com.openai"].interface;
   assert.equal(iface.developerName, "Demo Author");
-  assert.equal(iface.logo, "./assets/logo.svg");
-  assert.equal(iface.composerIcon, "./assets/icon.svg");
+  assert.equal(iface.logo, "./assets/logo.png");
+  assert.equal(iface.composerIcon, "./assets/icon.png");
   assert.equal(iface.privacyPolicyURL, "https://example.com/privacy");
   assert.ok(iface.shortDescription.length <= 30);
   assert.ok(iface.displayName.length <= 30);
@@ -106,8 +106,8 @@ test("given assets, when built, then assets are copied into the package", () => 
 
   buildOpenAiPackage({ root, outDir: out });
 
-  assert.ok(existsSync(join(out, "openai", "demo-skills", "assets", "logo.svg")));
-  assert.ok(existsSync(join(out, "openai", "demo-skills", "assets", "icon.svg")));
+  assert.ok(existsSync(join(out, "openai", "demo-skills", "assets", "logo.png")));
+  assert.ok(existsSync(join(out, "openai", "demo-skills", "assets", "icon.png")));
   rmSync(root, { recursive: true });
 });
 
