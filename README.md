@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing) · [Publishing](#publishing)
+[Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing)
 
 </div>
 
@@ -132,15 +132,6 @@ Instructions the agent follows.
 2. Add or change a skill under the matching folder in `skills/`.
 3. Run `bun run test` and `bun run typecheck`.
 4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/) title, such as `feat: add a skill` or `fix: clarify a skill`. A check validates the title.
-
-## Publishing
-
-| Target | Steps |
-|---|---|
-| Claude | Run `claude plugin validate . --strict`, then submit at [claude.ai/directory/manage](https://claude.ai/directory/manage). |
-| OpenAI | Run `bun run build:openai` to build `dist/ai-engineering-skills-openai.zip` with skills flattened, then upload it as a Skills only plugin at [platform.openai.com/plugins](https://platform.openai.com/plugins). |
-
-Run the tests with `bun run test` and the typecheck with `bun run typecheck`.
 
 ## License
 
