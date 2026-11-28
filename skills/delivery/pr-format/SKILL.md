@@ -15,7 +15,7 @@ Standard pull request practice applies, and the agent and CI already handle push
 - Write the description with these sections, in this order:
   - Summary: what changed and why, in a few bullets.
   - Changes: the notable changes, grouped by area or file.
-  - Testing criteria: a checklist of what the change must do, one item per behavior, each worded as a check that it does what it says it must. Tick an item only after confirming that behavior. An item reads like `- [ ] A deleted note no longer appears in the list`. Do not list CI checks or unit tests.
+  - Testing criteria: a checklist of what the change must do, one item per behavior, each worded as a check that it does what it says it must. Leave every item unticked, because the reviewer verifies them and the agent never checks its own. An item reads like `- [ ] A deleted note no longer appears in the list`. Do not list CI checks or unit tests.
   - Notes: risks, follow-ups, breaking changes, and linked issues. Include this section only when there is something to note.
 - Update the title and description when the scope changes, so they match what will be merged.
 
