@@ -10,7 +10,7 @@
 [![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[Install](#install) · [Skills](#skills) · [Versioning](#versioning) · [Publishing](#publishing)
+[Install](#install) · [Skills](#skills) · [Publishing](#publishing)
 
 </div>
 
@@ -75,35 +75,6 @@ Skills are grouped by purpose and listed alphabetically within each group.
 
 > [!NOTE]
 > The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement` runs once per phase before the commit.
-
-## Versioning
-
-This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) and releases itself from commit messages with [semantic-release](https://github.com/semantic-release/semantic-release). Installed Claude users only receive updates when the version changes, so every release matters.
-
-Write commit messages and pull request titles as [Conventional Commits](https://www.conventionalcommits.org/). A workflow checks the pull request title.
-
-| Prefix | Release | Use for |
-|---|---|---|
-| `fix:` | Patch | Wording fixes and clarifications that do not change behavior |
-| `feat:` | Minor | A new skill or a new capability in an existing skill |
-| `feat!:` or a `BREAKING CHANGE:` footer | Major | A removed or renamed skill, or a workflow change that breaks how a skill is used |
-| `docs:`, `chore:`, `test:`, `ci:`, `refactor:` | None | Changes that do not need a release |
-
-### How a release works
-
-On every push to `main`, the release workflow works out the next version from the commits since the last release. When there is one, it:
-
-1. Updates the version in `.claude-plugin/plugin.json` and `package.json`.
-2. Builds the OpenAI package.
-3. Commits the bump with `[skip ci]` and tags `v<version>`.
-4. Publishes a GitHub release with `ai-engineering-skills-openai.zip` attached for upload to OpenAI.
-
-The first release is `1.0.0`.
-
-> [!IMPORTANT]
-> The workflow pushes the version commit with the organization secret `SEMANTIC_RELEASE_TOKEN`, a fine-grained token with Contents read and write access to this repository. The token's owner must be allowed to bypass the review rule on `main`.
-
-CI runs the tests, validates the Claude plugin, and builds the OpenAI zip on every pull request and push to `main`.
 
 ## Publishing
 
