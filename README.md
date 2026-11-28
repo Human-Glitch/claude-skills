@@ -69,13 +69,14 @@ The skills compose. Your agent checks for a matching skill before each task, and
 
 3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
 4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
-5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed.
+5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git](skills/delivery/git)**.
 
 **[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
 
 ### Delivery
 
-6. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
+6. **[pr](skills/delivery/pr)** opens the branch as a small, well-described pull request.
+7. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
 
 The best practices skills apply throughout.
 
@@ -120,6 +121,8 @@ Skills are grouped by purpose and listed alphabetically within each group.
 | Skill | Purpose |
 |---|---|
 | [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
+| [git](skills/delivery/git) | Branch naming, Conventional Commits, small commits, and rules that protect history and hooks |
+| [pr](skills/delivery/pr) | Small pull requests with a Conventional Commits title, a summary and test plan, and review handling |
 | [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 
 > [!NOTE]
