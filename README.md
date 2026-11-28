@@ -46,14 +46,14 @@ This plugin ships no standalone agent definitions, so the same package works on 
 
 ## Install
 
-Claude plugin, run inside Claude:
+Plugin:
 
 ```text
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
 /plugin install ai-engineering-skills@two-bit-foundry
 ```
 
-Manual: copy a skill folder, such as `skills/development/tdd`, into `~/.claude/skills/` for Claude or `~/.agents/skills/` for OpenAI Codex.
+Manual: copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`.
 
 ## Versioning
 
