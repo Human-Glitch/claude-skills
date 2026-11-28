@@ -3,9 +3,27 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildOpenAiPackage } from "../scripts/services/build-openai.mjs";
+import { buildOpenAiPackage } from "../scripts/services/build-openai.ts";
 
-function makeRepo(skills, { agents = true } = {}) {
+interface BuiltManifest {
+  name: string;
+  version: string;
+  skills?: unknown;
+  extensions: {
+    "com.openai": {
+      interface: {
+        developerName: string;
+        logo: string;
+        composerIcon: string;
+        privacyPolicyURL: string;
+        shortDescription: string;
+        displayName: string;
+      };
+    };
+  };
+}
+
+function makeRepo(skills: [string, string][], { agents = true } = {}): string {
   const root = mkdtempSync(join(tmpdir(), "openai-build-"));
   mkdirSync(join(root, ".claude-plugin"), { recursive: true });
   writeFileSync(
@@ -86,7 +104,7 @@ test("given the claude manifest, when built, then plugin.json carries version an
 
   buildOpenAiPackage({ root, outDir: out });
 
-  const manifest = JSON.parse(readFileSync(join(out, "openai", "demo-skills", "plugin.json"), "utf8"));
+  const manifest = JSON.parse(readFileSync(join(out, "openai", "demo-skills", "plugin.json"), "utf8")) as BuiltManifest;
   assert.equal(manifest.name, "demo-skills");
   assert.equal(manifest.version, "2.3.4");
   assert.equal(manifest.skills, undefined);
@@ -118,6 +136,6 @@ test("given a built package, when zipped, then the zip exists next to the packag
   const result = buildOpenAiPackage({ root, outDir: out, zip: true });
 
   assert.equal(result.zipPath, join(out, "demo-skills-openai.zip"));
-  assert.ok(existsSync(result.zipPath));
+  assert.ok(result.zipPath && existsSync(result.zipPath));
   rmSync(root, { recursive: true });
 });
