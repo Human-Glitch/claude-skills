@@ -33,7 +33,7 @@ Complete means the steps to trigger it, the exact error or behavior, and evidenc
 
 ### A. Evident cause
 
-1. Fix it with `tdd`.
+1. Fix it directly if it is a small change. Otherwise fix it with `tdd`.
 
 ### B. Failing test or CI run
 
