@@ -1,15 +1,13 @@
 ---
 name: implement
-description: Implement one or more phases from a provider MD plan in a markdown file using strict TDD (red-green-refactor) and testing-strategy. Milestone = phase. Use when the user asks to "implement Phase X" or "implement Milestone X", continue from the most recent completed phase, or keep implementing phases sequentially from a plan .md file.
+description: Implement one or more phases from a provider MD plan in a markdown file using strict TDD (red-green-refactor) and test-strategy. Use when the user asks to "implement Phase X", continue from the most recent completed phase, or keep implementing phases sequentially from a plan .md file.
 ---
 
 # Implement
 
 ## Overview
 
-Implement one or more phases from a provider MD plan in a markdown file, executing TDD red-green-refactor cycles and enforcing the testing-strategy skill throughout.
-
-Definition: milestone = phase.
+Implement one or more phases from a provider MD plan in a markdown file, executing TDD red-green-refactor cycles and enforcing the test-strategy skill throughout.
 
 ## Workflow
 
@@ -24,6 +22,8 @@ Definition: milestone = phase.
    - If the plan structure is ambiguous or multiple continuations are possible, ask the user how to proceed instead of inventing structure.
 
 3. Before starting each phase, reread the design brief of the plan to ground your implementation choices.
+   - If a decision during the phase would change the design brief, stop and tell the user what would change, including any affected roadmap the plan maps to, and ask them to confirm.
+   - Once confirmed, update the design brief and the roadmap before continuing. If the user declines, change the implementation to match the design brief.
 
 4. Derive acceptance criteria.
    - Extract the phase goals, checklist items, or success criteria from the markdown.
@@ -33,10 +33,10 @@ Definition: milestone = phase.
 
 5. Plan TDD slices.
    - Break the current phase into small, independently testable slices.
-   - For each slice, identify boundaries and double only at boundaries per testing-strategy.
+   - For each slice, classify the test kind per test-strategy and mock only external boundaries with the framework's mocking tools.
 
 6. Execute TDD cycles (repeat per slice).
-   - Red: write a failing boundary test that captures the slice behavior.
+   - Red: write a failing test, of the kind test-strategy allows for the slice, that captures the slice behavior.
    - Green: implement the minimal code to pass.
    - Refactor: clean up with tests still passing.
    - Run check, test, and lint commands after each cycle. Do not note which commands were used.
@@ -71,7 +71,7 @@ When a plan includes acceptance criteria, the following rules must be applied:
 - Before starting each phase, reread the design brief of the plan to ground your implementation choices.
 - Always follow TDD red-green-refactor cycles.
 - Run check, test, and lint commands after each cycle. Do not note which commands were used.
-- Always apply testing-strategy for tests, mocks, and fixtures.
+- Always apply test-strategy for tests, mocks, and fixtures.
 - When continuing from a plan, work through phases in order until the plan ends or the user explicitly requests a stopping point.
 - Update the markdown plan after each TDD slice, not after committing the phase.
 - Validate every acceptance criterion and check it off in the plan during the slice that satisfies it; do not commit before acceptance criteria are validated and checked off.
