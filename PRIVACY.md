@@ -4,4 +4,4 @@ agentic-modus-operandi is a collection of static instruction files (skills). It 
 
 The skills only guide the AI coding agent you install them in. Any data your agent processes is governed by that agent's provider and your own settings, not by this project.
 
-Questions: open an issue at https://github.com/TwoBitFoundry/ai-engineering-skills/issues
+Questions: open an issue at https://github.com/TwoBitFoundry/ai-modus-operandi/issues

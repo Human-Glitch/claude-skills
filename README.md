@@ -2,12 +2,12 @@
 
 <img src="plugin/assets/logo.png" alt="Two Bit Foundry" width="120">
 
-# ai-engineering-skills
+# ai-modus-operandi
 
-**Engineering skills for AI coding agents, from planning to delivery.**
+**Makes AI coding agents work like disciplined engineers, from planning to delivery.**
 
-[![CI](https://github.com/TwoBitFoundry/ai-engineering-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/TwoBitFoundry/ai-engineering-skills/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-engineering-skills)](https://github.com/TwoBitFoundry/ai-engineering-skills/releases/latest)
+[![CI](https://github.com/TwoBitFoundry/ai-modus-operandi/actions/workflows/ci.yml/badge.svg)](https://github.com/TwoBitFoundry/ai-modus-operandi/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/TwoBitFoundry/ai-modus-operandi)](https://github.com/TwoBitFoundry/ai-modus-operandi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Philosophy](#philosophy) · [Install](#install) · [Workflow](#workflow) · [Skills](#skills) · [Repository layout](#repository-layout) · [Contributing](#contributing)
@@ -34,7 +34,7 @@ Install through one route per agent. Installing the same skills twice duplicates
 <summary><strong>Claude</strong></summary>
 
 ```text
-/plugin marketplace add TwoBitFoundry/ai-engineering-skills
+/plugin marketplace add TwoBitFoundry/ai-modus-operandi
 /plugin install agentic-modus-operandi@two-bit-foundry
 ```
 
