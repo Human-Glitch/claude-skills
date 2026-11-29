@@ -13,7 +13,7 @@ Standard pull request practice applies, and the agent and CI already handle push
 
 - Title the pull request as a Conventional Commit, `type(scope): subject`, following `git` for the type. Squash merges and automated releases use the title as the commit message, so choose the type by the effect on users.
 - Write the description with these sections, in this order:
-  - Summary: why the change exists and what it achieves, in a few bullets.
+  - Summary: why the change exists and what it achieves, in one short sentence.
   - Changes: what was changed, grouped by area or file.
   - Expected behavior: a checklist of what the change must do, one item per behavior, each worded as a statement that it does what it says it must. Leave every item unticked, because the reviewer verifies them and the agent never checks its own. An item reads like `- [ ] A deleted note no longer appears in the list`. Do not list CI checks or unit tests.
   - Notes: risks, follow-ups, breaking changes, and linked issues. Include this section only when there is something to note.
