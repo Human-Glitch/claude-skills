@@ -32,7 +32,7 @@
       {
         "assets": [
           {
-            "path": "dist/agentic-modus-operandi-openai.zip",
+            "path": "dist/ai-modus-operandi-openai.zip",
             "label": "OpenAI plugin package"
           }
         ],

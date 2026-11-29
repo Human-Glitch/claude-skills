@@ -35,7 +35,7 @@ Install through one route per agent. Installing the same skills twice duplicates
 
 ```text
 /plugin marketplace add TwoBitFoundry/ai-modus-operandi
-/plugin install agentic-modus-operandi@two-bit-foundry
+/plugin install ai-modus-operandi@two-bit-foundry
 ```
 
 The plugin updates when a new version is released.
@@ -45,7 +45,7 @@ The plugin updates when a new version is released.
 <details>
 <summary><strong>OpenAI</strong></summary>
 
-Install `agentic-modus-operandi` from the plugin directory in ChatGPT or Codex once it is listed.
+Install `ai-modus-operandi` from the plugin directory in ChatGPT or Codex once it is listed.
 
 </details>
 

@@ -35,5 +35,5 @@ jobs:
         run: bun run build:openai
       - uses: actions/upload-artifact@v7
         with:
-          name: agentic-modus-operandi-openai
-          path: dist/agentic-modus-operandi-openai.zip
+          name: ai-modus-operandi-openai
+          path: dist/ai-modus-operandi-openai.zip

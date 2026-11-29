@@ -1,4 +1,4 @@
-# Agentic Modus Operandi
+# AI Modus Operandi
 
 Skills that bring AI coding agents in line with software engineering best practices, from planning to delivery. Each skill is a folder of instructions that your agent loads when a task matches its description.
 
@@ -7,7 +7,7 @@ The skills cover the whole lifecycle: a product roadmap and phased requirements,
 ## Install
 
 ```text
-/plugin install agentic-modus-operandi --marketplace TwoBitFoundry/ai-modus-operandi
+/plugin install ai-modus-operandi --marketplace TwoBitFoundry/ai-modus-operandi
 ```
 
 ## Privacy
