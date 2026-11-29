@@ -12,6 +12,8 @@
   "license": "MIT",
   "keywords": [
     "skills",
+    "ai-agents",
+    "software-engineering",
     "tdd",
     "planning",
     "security",
@@ -26,7 +28,8 @@
     "./skills/delivery"
   ],
   "supportUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/issues",
-  "documentationUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi#readme",
+  "documentationUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/README.md",
   "privacyPolicyUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/PRIVACY.md",
-  "icon": "./assets/icon.png"
+  "icon": "./assets/icon.png",
+  "termsOfServiceUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/TERMS.md"
 }
