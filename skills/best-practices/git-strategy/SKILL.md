@@ -1,9 +1,9 @@
 ---
-name: git
+name: git-strategy
 description: Git preferences for this workflow: branching only off the latest default branch, resolving conflicts without overwriting approved work, branch naming, and Conventional Commits chosen by user-facing effect. Use when creating a branch, staging or committing changes, or writing a commit message.
 ---
 
-# Git
+# Git Strategy
 
 ## Overview
 

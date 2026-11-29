@@ -69,7 +69,7 @@ The skills compose. Your agent checks for a matching skill before each task, and
 
 3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
 4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
-5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git](skills/delivery/git)**.
+5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git-strategy](skills/best-practices/git-strategy)**.
 
 **[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
 
@@ -94,6 +94,7 @@ Skills are grouped by purpose and listed alphabetically within each group.
 | [code-principles](skills/best-practices/code-principles) | KISS, YAGNI, separation of concerns, and inversion of control |
 | [containerization-strategy](skills/best-practices/containerization-strategy) | Docker Compose local development and image security |
 | [convention-over-configuration](skills/best-practices/convention-over-configuration) | Stack defaults and conventions first, with configuration only for deviations that a requirement demands |
+| [git-strategy](skills/best-practices/git-strategy) | Branching off the latest main, conflict handling, and Conventional Commits |
 | [observability](skills/best-practices/observability) | OpenTelemetry logging, metrics, tracing, and health checks |
 | [scaling-strategy](skills/best-practices/scaling-strategy) | What to scale and when, scoped by level |
 | [security](skills/best-practices/security) | Input validation, safe data access, and secret scanning |
@@ -121,7 +122,6 @@ Skills are grouped by purpose and listed alphabetically within each group.
 | Skill | Purpose |
 |---|---|
 | [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
-| [git](skills/delivery/git) | Branching off the latest main, conflict handling, and Conventional Commits |
 | [pr-format](skills/delivery/pr-format) | Conventional Commits titles, a Summary, Changes, Expected behavior, and Notes description, and a squash title check |
 | [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 

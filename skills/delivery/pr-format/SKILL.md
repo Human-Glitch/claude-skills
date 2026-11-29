@@ -11,7 +11,7 @@ Standard pull request practice applies, and the agent and CI already handle push
 
 ## Format
 
-- Title the pull request as a Conventional Commit, `type(scope): subject`, following `git` for the type. Squash merges and automated releases use the title as the commit message, so choose the type by the effect on users.
+- Title the pull request as a Conventional Commit, `type(scope): subject`, following `git-strategy` for the type. Squash merges and automated releases use the title as the commit message, so choose the type by the effect on users.
 - Write the description with these sections, in this order:
   - Summary: why the change exists and what it achieves, in one short sentence.
   - Changes: what was changed, grouped by area or file.
