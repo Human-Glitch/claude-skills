@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "modus-operandi",
+      "name": "agentic-modus-operandi",
       "source": "./plugin",
       "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD."
     }

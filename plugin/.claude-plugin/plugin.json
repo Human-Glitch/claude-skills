@@ -1,6 +1,6 @@
 {
-  "name": "modus-operandi",
-  "displayName": "Modus Operandi",
+  "name": "agentic-modus-operandi",
+  "displayName": "Agentic Modus Operandi",
   "version": "1.2.0",
   "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD.",
   "author": {
