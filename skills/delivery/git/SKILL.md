@@ -1,6 +1,6 @@
 ---
 name: git
-description: Git preferences for this workflow: branching off the latest default branch, resolving conflicts without overwriting approved work, branch naming, Conventional Commits chosen by user-facing effect, and small commits. Use when creating a branch, staging or committing changes, or writing a commit message.
+description: Git preferences for this workflow: branching only off the latest default branch, resolving conflicts without overwriting approved work, branch naming, Conventional Commits chosen by user-facing effect, and small commits. Use when creating a branch, staging or committing changes, or writing a commit message.
 ---
 
 # Git
@@ -12,6 +12,7 @@ Standard git practice applies. This skill only records the preferences to follow
 ## Preferences
 
 - Always branch off the latest default branch, fetched first, and never commit to it directly.
+- Never branch off another branch. Every branch is idempotent: it depends on nothing but the default branch, so it can be reviewed and merged alone and in any order.
 - If changes were made before branching, move them to the new branch in this order, then continue working:
   1. `git add .`
   2. `git stash`
