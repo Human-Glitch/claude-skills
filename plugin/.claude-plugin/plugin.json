@@ -1,7 +1,7 @@
 {
   "name": "ai-modus-operandi",
   "displayName": "AI Modus Operandi",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD.",
   "author": {
     "name": "TwoBitFoundry",
