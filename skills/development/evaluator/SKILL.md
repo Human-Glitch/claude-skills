@@ -1,6 +1,6 @@
 ---
 name: evaluator
-description: Independent read-only evaluation of a phase's acceptance criteria and best practices, run by implement after a phase is built and before it is committed. Use only while a phase from a plan file is being implemented. Do not use for ad hoc evaluations, outside a phase, or for small revisions requested by the user.
+description: Independent read-only evaluation of a phase's acceptance criteria and best practices, run by implement-prd after a phase is built and before it is committed. Use only while a phase from a plan file is being implemented. Do not use for ad hoc evaluations, outside a phase, or for small revisions requested by the user.
 ---
 
 # Evaluator

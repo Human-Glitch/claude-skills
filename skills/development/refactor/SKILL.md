@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Restructure existing code without changing its behavior, planned and approved first, then done in small steps with the tests green and a commit after each step. Use when the user says refactor, clean up, restructure, simplify, reduce duplication, extract, rename across files, split or merge modules, or move code to match code-conventions or code-principles. Not for features or bug fixes, and not for the refactor step inside a tdd cycle.
+description: Restructure existing code without changing its behavior, planned and approved first, then done in small steps with the tests green and a commit after each step. Use when the user says refactor, clean up, restructure, simplify, reduce duplication, extract, rename across files, split or merge modules, or move code to match code-conventions or code-principles. Not for features or bug fixes, and not for the refactor step inside a test-driven-development cycle.
 ---
 
 # Refactor
@@ -31,7 +31,7 @@ Change the structure of code while its behavior stays identical. Plan the refact
    - Make one structural change at a time, such as a move, rename, extraction, inlining, or deletion.
    - Run the check, test, and lint commands after each step and keep them green.
    - If a step breaks a test, undo the step and take a smaller one.
-   - If a test must change its expectation, the behavior changed. Stop, revert that step, and handle it as a feature or a fix with `tdd`.
+   - If a test must change its expectation, the behavior changed. Stop, revert that step, and handle it as a feature or a fix with `test-driven-development`.
 
 5. Commit after each step.
    - Commit each verified step on its own, so the history is a series of small, revertible refactors.
@@ -78,4 +78,4 @@ Change the structure of code while its behavior stays identical. Plan the refact
 - Never add features, fix bugs, or add dependencies while refactoring. Note them and handle them separately.
 - Do not refactor without a stated goal. Leave code alone that the goal does not touch.
 - Do not add abstractions beyond what the goal needs. Prefer deleting or inlining over adding.
-- The refactor step inside a `tdd` cycle stays part of that cycle and does not need this skill.
+- The refactor step inside a `test-driven-development` cycle stays part of that cycle and does not need this skill.

@@ -1,13 +1,13 @@
 ---
 name: debugging
-description: Diagnose and fix bugs by choosing a path from the source and completeness of the information, then reproducing, isolating the root cause, and fixing with tdd. Use when something is broken, a test fails unexpectedly, or an error or incorrect behavior needs investigating.
+description: Diagnose and fix bugs by choosing a path from the source and completeness of the information, then reproducing, isolating the root cause, and fixing with test-driven-development. Use when something is broken, a test fails unexpectedly, or an error or incorrect behavior needs investigating.
 ---
 
 # Debugging
 
 ## Overview
 
-Find and fix the root cause of a bug. Choose a path from where the report came from and how complete it is, reproduce, isolate, then fix with `tdd`. Never patch a symptom.
+Find and fix the root cause of a bug. Choose a path from where the report came from and how complete it is, reproduce, isolate, then fix with `test-driven-development`. Never patch a symptom.
 
 Assume the information is incomplete or inaccurate and will never be complete. Validate claims with evidence found during discovery, and proceed with what is available.
 
@@ -33,26 +33,26 @@ Complete means the steps to trigger it, the exact error or behavior, and evidenc
 
 ### A. Evident cause
 
-1. Fix it directly if it is a small change. Otherwise fix it with `tdd`.
+1. Fix it directly if it is a small change. Otherwise fix it with `test-driven-development`.
 
 ### B. Failing test or CI run
 
 1. Read the failure output in full and rerun it locally.
 2. If it fails intermittently, apply Intermittent failures.
-3. Isolate, then fix with `tdd`.
+3. Isolate, then fix with `test-driven-development`.
 
 ### C. Reproducible with evidence
 
 1. Validate the evidence, then reproduce and confirm observed versus expected behavior.
 2. Start from `observability`: logs, traces, and the correlation identifier of a failing request.
-3. Isolate, then fix with `tdd`.
+3. Isolate, then fix with `test-driven-development`.
 
 ### D. Incomplete information
 
 1. Search logs and traces by time, account or tenant, and endpoint before concluding nothing was recorded.
 2. Validate each claim in the report against evidence found in the code, logs, traces, and data. Ask the reporter for what is missing only if discovery cannot supply it, and do not wait for a complete answer.
 3. Try to reproduce from the report. If it cannot be reproduced, apply Environment differences or Add logging.
-4. Isolate, then fix with `tdd`.
+4. Isolate, then fix with `test-driven-development`.
 
 ## Techniques
 
