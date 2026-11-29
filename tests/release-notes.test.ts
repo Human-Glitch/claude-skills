@@ -25,7 +25,7 @@ function makeContext() {
   return {
     cwd: process.cwd(),
     env: {},
-    options: { repositoryUrl: "https://github.com/TwoBitFoundry/ai-engineering-skills" },
+    options: { repositoryUrl: "https://github.com/TwoBitFoundry/ai-modus-operandi" },
     lastRelease: {},
     nextRelease: { version: "1.0.0", gitTag: "v1.0.0", gitHead: BREAKING_HASH },
     commits: [

@@ -10,7 +10,7 @@ const SEMVER_2_0_0 =
 test("given the repository manifest, when read, then its version is valid semver", () => {
   const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-  const manifest = JSON.parse(readFileSync(join(repoRoot, ".claude-plugin", "plugin.json"), "utf8")) as { version: string };
+  const manifest = JSON.parse(readFileSync(join(repoRoot, "plugin", ".claude-plugin", "plugin.json"), "utf8")) as { version: string };
 
   assert.match(manifest.version, SEMVER_2_0_0);
 });

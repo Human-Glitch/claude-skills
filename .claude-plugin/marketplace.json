@@ -7,9 +7,9 @@
   },
   "plugins": [
     {
-      "name": "ai-engineering-skills",
-      "source": "./",
-      "description": "Engineering skills for AI coding agents: planning, test-driven development, debugging, security, observability, scaling, and delivery best practices."
+      "name": "ai-modus-operandi",
+      "source": "./plugin",
+      "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD."
     }
   ]
 }

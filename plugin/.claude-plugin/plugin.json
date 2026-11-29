@@ -1,0 +1,35 @@
+{
+  "name": "ai-modus-operandi",
+  "displayName": "AI Modus Operandi",
+  "version": "1.2.0",
+  "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD.",
+  "author": {
+    "name": "TwoBitFoundry",
+    "url": "https://github.com/TwoBitFoundry"
+  },
+  "homepage": "https://github.com/TwoBitFoundry/ai-modus-operandi",
+  "repository": "https://github.com/TwoBitFoundry/ai-modus-operandi",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "ai-agents",
+    "software-engineering",
+    "tdd",
+    "planning",
+    "security",
+    "observability",
+    "ci-cd",
+    "best-practices"
+  ],
+  "skills": [
+    "./skills/best-practices",
+    "./skills/planning",
+    "./skills/development",
+    "./skills/delivery"
+  ],
+  "supportUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/issues",
+  "documentationUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/README.md",
+  "privacyPolicyUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/PRIVACY.md",
+  "icon": "./assets/icon.png",
+  "termsOfServiceUrl": "https://github.com/TwoBitFoundry/ai-modus-operandi/blob/main/TERMS.md"
+}
