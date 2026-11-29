@@ -1,6 +1,6 @@
 ---
 name: code-principles
-description: Design principles for choosing and reviewing the structure of code: KISS, YAGNI, separation of concerns, and inversion of control. Use when designing or structuring a feature, choosing between approaches, or reviewing a design for unnecessary complexity.
+description: "Design principles for choosing and reviewing the structure of code: KISS, YAGNI, separation of concerns, and inversion of control. Use when designing or structuring a feature, choosing between approaches, or reviewing a design for unnecessary complexity."
 ---
 
 # Code Principles

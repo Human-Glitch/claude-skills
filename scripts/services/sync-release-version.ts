@@ -4,7 +4,7 @@ import { join } from "node:path";
 const SEMVER =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
 
-const VERSIONED_FILES = [".claude-plugin/plugin.json", "package.json"];
+const VERSIONED_FILES = ["plugin/.claude-plugin/plugin.json", "package.json"];
 
 export interface SyncOptions {
   root: string;

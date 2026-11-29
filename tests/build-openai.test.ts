@@ -30,6 +30,7 @@ function makeRepo(skills: [string, string][], { agents = true } = {}): string {
     join(root, ".claude-plugin", "plugin.json"),
     JSON.stringify({
       name: "demo-skills",
+      displayName: "Demo Engineering",
       version: "2.3.4",
       description: "Demo description",
       author: { name: "Demo Author" },
@@ -114,6 +115,7 @@ test("given the claude manifest, when built, then plugin.json carries version an
   assert.equal(iface.composerIcon, "./assets/icon.png");
   assert.equal(iface.privacyPolicyURL, "https://example.com/privacy");
   assert.ok(iface.shortDescription.length <= 30);
+  assert.equal(iface.displayName, "Demo Engineering");
   assert.ok(iface.displayName.length <= 30);
   rmSync(root, { recursive: true });
 });

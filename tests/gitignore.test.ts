@@ -35,7 +35,7 @@ for (const path of secretPaths) {
   });
 }
 
-for (const path of [".env.example", ".env.sample", "package.json", "skills/best-practices/security/SKILL.md"]) {
+for (const path of [".env.example", ".env.sample", "package.json", "plugin/skills/best-practices/security/SKILL.md"]) {
   test(`given the path ${path}, when checked against .gitignore, then it is not ignored`, () => {
     assert.equal(isIgnored(path), false);
   });

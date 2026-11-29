@@ -4,11 +4,12 @@ import { basename, join } from "node:path";
 
 const SCHEMA_URL = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
 const DISPLAY_NAME_MAX = 30;
-const SHORT_DESCRIPTION = "Engineering workflow skills";
+const SHORT_DESCRIPTION = "Engineering best practices";
 const CATEGORY = "Developer Tools";
 
 export interface SourceManifest {
   name: string;
+  displayName?: string;
   version: string;
   description: string;
   author: { name: string; email?: string; url?: string };
@@ -70,7 +71,7 @@ function buildManifest(source: SourceManifest) {
     extensions: {
       "com.openai": {
         interface: {
-          displayName: titleCase(source.name).slice(0, DISPLAY_NAME_MAX),
+          displayName: (source.displayName ?? titleCase(source.name)).slice(0, DISPLAY_NAME_MAX),
           shortDescription: SHORT_DESCRIPTION,
           longDescription: source.description,
           developerName: source.author.name,

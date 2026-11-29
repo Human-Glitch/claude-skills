@@ -1,6 +1,6 @@
 ---
 name: prd
-description: Break an implementation plan into phases, each a smaller problem with its own product requirements, saved in the current project's docs/ folder. The plan is one milestone: a roadmap milestone when one matches, otherwise an ad hoc milestone. Use when the task requires capturing a phased plan, preserving it for later implementation, or continuing from planning into execution.
+description: "Break an implementation plan into phases, each a smaller problem with its own product requirements, saved in the current project's docs/ folder. The plan is one milestone: a roadmap milestone when one matches, otherwise an ad hoc milestone. Use when the task requires capturing a phased plan, preserving it for later implementation, or continuing from planning into execution."
 ---
 
 # PRD

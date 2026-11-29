@@ -1,6 +1,6 @@
 ---
 name: pr-format
-description: Pull request format preferences: a Conventional Commits title, a description with Summary, Changes, Expected behavior, and Notes sections, and a check of the squash title before merging. Use when opening a pull request, writing or changing its title or description, or preparing to merge.
+description: "Pull request format preferences: a Conventional Commits title, a description with Summary, Changes, Expected behavior, and Notes sections, and a check of the squash title before merging. Use when opening a pull request, writing or changing its title or description, or preparing to merge."
 ---
 
 # PR Format

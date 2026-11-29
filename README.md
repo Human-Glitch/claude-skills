@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="Two Bit Foundry" width="120">
+<img src="plugin/assets/logo.png" alt="Two Bit Foundry" width="120">
 
 # ai-engineering-skills
 
@@ -35,7 +35,7 @@ Install through one route per agent. Installing the same skills twice duplicates
 
 ```text
 /plugin marketplace add TwoBitFoundry/ai-engineering-skills
-/plugin install ai-engineering-skills@two-bit-foundry
+/plugin install modus-operandi@two-bit-foundry
 ```
 
 The plugin updates when a new version is released.
@@ -45,14 +45,14 @@ The plugin updates when a new version is released.
 <details>
 <summary><strong>OpenAI</strong></summary>
 
-Install `ai-engineering-skills` from the plugin directory in ChatGPT or Codex once it is listed.
+Install `modus-operandi` from the plugin directory in ChatGPT or Codex once it is listed.
 
 </details>
 
 <details>
 <summary><strong>Any other agent</strong></summary>
 
-Copy a skill folder, such as `skills/development/test-driven-development`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
+Copy a skill folder, such as `plugin/skills/development/test-driven-development`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
 
 </details>
 
@@ -62,21 +62,21 @@ The skills compose. Your agent checks for a matching skill before each task, and
 
 ### Planning
 
-1. **[product-roadmap](skills/planning/product-roadmap)** scopes the product and organizes the work into lifecycle milestones.
-2. **[prd](skills/planning/prd)** breaks a milestone into phases, each saved in `docs/`.
+1. **[product-roadmap](plugin/skills/planning/product-roadmap)** scopes the product and organizes the work into lifecycle milestones.
+2. **[prd](plugin/skills/planning/prd)** breaks a milestone into phases, each saved in `docs/`.
 
 ### Development
 
-3. **[implement-prd](skills/development/implement-prd)** builds one phase at a time with **[test-driven-development](skills/development/test-driven-development)**.
-4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
-5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git-strategy](skills/best-practices/git-strategy)**.
+3. **[implement-prd](plugin/skills/development/implement-prd)** builds one phase at a time with **[test-driven-development](plugin/skills/development/test-driven-development)**.
+4. **[evaluator](plugin/skills/development/evaluator)** checks the finished phase independently, read-only.
+5. **[quality-gates](plugin/skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git-strategy](plugin/skills/best-practices/git-strategy)**.
 
-**[debugging](skills/development/debugging)** and **[refactor](skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
+**[debugging](plugin/skills/development/debugging)** and **[refactor](plugin/skills/development/refactor)** run on their own whenever a bug or a restructuring comes up.
 
 ### Delivery
 
-6. **[pr-format](skills/delivery/pr-format)** titles and describes the pull request for the branch.
-7. **[cicd](skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
+6. **[pr-format](plugin/skills/delivery/pr-format)** titles and describes the pull request for the branch.
+7. **[cicd](plugin/skills/delivery/cicd)** carries the commits through the pipeline to deploy and release.
 
 The best practices skills apply throughout.
 
@@ -88,42 +88,42 @@ Skills are grouped by purpose and listed alphabetically within each group.
 
 | Skill | Purpose |
 |---|---|
-| [auth](skills/best-practices/auth) | JWT bearer authentication, authorization, and frontend credential storage |
-| [code-conventions](skills/best-practices/code-conventions) | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
-| [code-first-migrations](skills/best-practices/code-first-migrations) | Models as the schema source, with forward-only migrations |
-| [code-principles](skills/best-practices/code-principles) | KISS, YAGNI, separation of concerns, and inversion of control |
-| [containerization-strategy](skills/best-practices/containerization-strategy) | Docker Compose local development and image security |
-| [convention-over-configuration](skills/best-practices/convention-over-configuration) | Stack defaults and conventions first, with configuration only for deviations that a requirement demands |
-| [git-strategy](skills/best-practices/git-strategy) | Branching off the latest main, conflict handling, and Conventional Commits |
-| [observability](skills/best-practices/observability) | OpenTelemetry logging, metrics, tracing, and health checks |
-| [scaling-strategy](skills/best-practices/scaling-strategy) | What to scale and when, scoped by level |
-| [security](skills/best-practices/security) | Input validation, safe data access, and secret scanning |
-| [test-strategy](skills/best-practices/test-strategy) | Boundary-only testing policy with given/when/then test names |
+| [auth](plugin/skills/best-practices/auth) | JWT bearer authentication, authorization, and frontend credential storage |
+| [code-conventions](plugin/skills/best-practices/code-conventions) | Project scaffolding by type, plus coding rules for comments, folders, packages, and .env |
+| [code-first-migrations](plugin/skills/best-practices/code-first-migrations) | Models as the schema source, with forward-only migrations |
+| [code-principles](plugin/skills/best-practices/code-principles) | KISS, YAGNI, separation of concerns, and inversion of control |
+| [containerization-strategy](plugin/skills/best-practices/containerization-strategy) | Docker Compose local development and image security |
+| [convention-over-configuration](plugin/skills/best-practices/convention-over-configuration) | Stack defaults and conventions first, with configuration only for deviations that a requirement demands |
+| [git-strategy](plugin/skills/best-practices/git-strategy) | Branching off the latest main, conflict handling, and Conventional Commits |
+| [observability](plugin/skills/best-practices/observability) | OpenTelemetry logging, metrics, tracing, and health checks |
+| [scaling-strategy](plugin/skills/best-practices/scaling-strategy) | What to scale and when, scoped by level |
+| [security](plugin/skills/best-practices/security) | Input validation, safe data access, and secret scanning |
+| [test-strategy](plugin/skills/best-practices/test-strategy) | Boundary-only testing policy with given/when/then test names |
 
 ### Planning
 
 | Skill | Purpose |
 |---|---|
-| [prd](skills/planning/prd) | Break a plan or roadmap milestone into phase PRDs in `docs/` |
-| [product-roadmap](skills/planning/product-roadmap) | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
+| [prd](plugin/skills/planning/prd) | Break a plan or roadmap milestone into phase PRDs in `docs/` |
+| [product-roadmap](plugin/skills/planning/product-roadmap) | Guided roadmap planning by lifecycle milestone, from proof of concept to production |
 
 ### Development
 
 | Skill | Purpose |
 |---|---|
-| [debugging](skills/development/debugging) | Reproduce, isolate the root cause, and fix with test-driven-development |
-| [evaluator](skills/development/evaluator) | Independent read-only phase evaluation, run by implement-prd before each commit |
-| [implement-prd](skills/development/implement-prd) | Implement plan phases using test-driven-development with one commit per phase |
-| [refactor](skills/development/refactor) | Behavior-preserving restructuring in small green steps, one commit per refactor |
-| [test-driven-development](skills/development/test-driven-development) | Red-green-refactor cycles over small slices, following test-strategy |
+| [debugging](plugin/skills/development/debugging) | Reproduce, isolate the root cause, and fix with test-driven-development |
+| [evaluator](plugin/skills/development/evaluator) | Independent read-only phase evaluation, run by implement-prd before each commit |
+| [implement-prd](plugin/skills/development/implement-prd) | Implement plan phases using test-driven-development with one commit per phase |
+| [refactor](plugin/skills/development/refactor) | Behavior-preserving restructuring in small green steps, one commit per refactor |
+| [test-driven-development](plugin/skills/development/test-driven-development) | Red-green-refactor cycles over small slices, following test-strategy |
 
 ### Delivery
 
 | Skill | Purpose |
 |---|---|
-| [cicd](skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
-| [pr-format](skills/delivery/pr-format) | Conventional Commits titles, a Summary, Changes, Expected behavior, and Notes description, and a squash title check |
-| [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
+| [cicd](plugin/skills/delivery/cicd) | GitHub Actions pipeline stages, deploy, and release |
+| [pr-format](plugin/skills/delivery/pr-format) | Conventional Commits titles, a Summary, Changes, Expected behavior, and Notes description, and a squash title check |
+| [quality-gates](plugin/skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 
 > [!NOTE]
 > The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement-prd` runs once per phase before the commit.
@@ -132,8 +132,8 @@ Skills are grouped by purpose and listed alphabetically within each group.
 
 | Path | Contents |
 |---|---|
-| [`skills/`](skills) | Every skill, grouped into `best-practices`, `planning`, `development`, and `delivery` |
-| [`.claude-plugin/`](.claude-plugin) | The Claude plugin and marketplace manifests |
+| [`plugin/`](plugin) | The published plugin: `skills/` (grouped into `best-practices`, `planning`, `development`, and `delivery`), `assets/`, and its manifest. Only this folder is submitted to plugin stores |
+| [`.claude-plugin/`](.claude-plugin) | The marketplace manifest that points at `plugin/` |
 | [`scripts/`](scripts) | The build that flattens the skills into the OpenAI package |
 | [`tests/`](tests) | Tests for the build and the release configuration |
 
@@ -153,7 +153,7 @@ Instructions the agent follows.
 ## Contributing
 
 1. Fork the repository and create a branch.
-2. Add or change a skill under the matching folder in `skills/`.
+2. Add or change a skill under the matching folder in `plugin/skills/`.
 3. Run `bun run test` and `bun run typecheck`.
 4. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/) title, such as `feat: add a skill` or `fix: clarify a skill`. A check validates the title.
 

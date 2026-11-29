@@ -1,7 +1,8 @@
 {
-  "name": "ai-engineering-skills",
+  "name": "modus-operandi",
+  "displayName": "Modus Operandi",
   "version": "1.2.0",
-  "description": "Engineering skills for AI coding agents: planning, test-driven development, debugging, security, observability, scaling, and delivery best practices.",
+  "description": "Makes AI coding agents work like disciplined engineers: plan in phases, build test-first, secure by default, and ship through CI/CD.",
   "author": {
     "name": "TwoBitFoundry",
     "url": "https://github.com/TwoBitFoundry"
@@ -26,5 +27,6 @@
   ],
   "supportUrl": "https://github.com/TwoBitFoundry/ai-engineering-skills/issues",
   "documentationUrl": "https://github.com/TwoBitFoundry/ai-engineering-skills#readme",
-  "privacyPolicyUrl": "https://github.com/TwoBitFoundry/ai-engineering-skills/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/TwoBitFoundry/ai-engineering-skills/blob/main/PRIVACY.md",
+  "icon": "./assets/icon.png"
 }

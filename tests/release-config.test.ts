@@ -39,7 +39,7 @@ test("given the release config, when prepared, then the version is synced before
 test("given the release config, when committing, then the synced manifests are committed with skip ci", () => {
   const { assets = [], message = "" } = pluginOptions("@semantic-release/git");
 
-  assert.ok(assets.includes(".claude-plugin/plugin.json"));
+  assert.ok(assets.includes("plugin/.claude-plugin/plugin.json"));
   assert.ok(assets.includes("package.json"));
   assert.match(message, /\[skip ci\]/);
 });
@@ -47,7 +47,7 @@ test("given the release config, when committing, then the synced manifests are c
 test("given the release config, when publishing, then the OpenAI package is attached to the release", () => {
   const { assets = [] } = pluginOptions("@semantic-release/github");
 
-  assert.ok(assets.some((asset) => typeof asset !== "string" && asset.path === "dist/ai-engineering-skills-openai.zip"));
+  assert.ok(assets.some((asset) => typeof asset !== "string" && asset.path === "dist/modus-operandi-openai.zip"));
 });
 
 test("given the release config, when publishing, then issue and pull request comments are disabled", () => {
