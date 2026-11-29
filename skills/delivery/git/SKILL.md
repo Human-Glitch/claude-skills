@@ -1,6 +1,6 @@
 ---
 name: git
-description: Git preferences for this workflow: branching only off the latest default branch, resolving conflicts without overwriting approved work, branch naming, Conventional Commits chosen by user-facing effect, and small commits. Use when creating a branch, staging or committing changes, or writing a commit message.
+description: Git preferences for this workflow: branching only off the latest default branch, resolving conflicts without overwriting approved work, branch naming, and Conventional Commits chosen by user-facing effect. Use when creating a branch, staging or committing changes, or writing a commit message.
 ---
 
 # Git
@@ -20,7 +20,6 @@ Standard git practice applies. This skill only records the preferences to follow
   4. `git stash pop`
 - Resolve merge conflicts with the default branch before continuing other work. Keep the changes already approved on the default branch, and overwrite them only when the task explicitly requires it.
 - Name branches `type/short-description` in lowercase with hyphens, using the work's commit type, such as `feat/git-skills` or `fix/gitignore-secrets`.
-- One purpose per branch and one logical change per commit, with the tests passing at each commit.
 - Write commit messages as Conventional Commits, with the body only when the reason is not obvious. Choose the type by the effect on users: `feat` for a new capability, `fix` for a correction, and the other types for changes that do not alter behavior. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
 - When committing, review the diff and stage files by name, leaving out unrelated edits and generated output.
 - The commit must pass the `quality-gates` hook.
