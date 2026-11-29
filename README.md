@@ -52,7 +52,7 @@ Install `ai-engineering-skills` from the plugin directory in ChatGPT or Codex on
 <details>
 <summary><strong>Any other agent</strong></summary>
 
-Copy a skill folder, such as `skills/development/tdd`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
+Copy a skill folder, such as `skills/development/test-driven-development`, into your agent's skills folder, such as `~/.agents/skills/`. Update by copying the folder again.
 
 </details>
 
@@ -67,7 +67,7 @@ The skills compose. Your agent checks for a matching skill before each task, and
 
 ### Development
 
-3. **[implement](skills/development/implement)** builds one phase at a time with **[tdd](skills/development/tdd)**.
+3. **[implement-prd](skills/development/implement-prd)** builds one phase at a time with **[test-driven-development](skills/development/test-driven-development)**.
 4. **[evaluator](skills/development/evaluator)** checks the finished phase independently, read-only.
 5. **[quality-gates](skills/delivery/quality-gates)** lints and runs the related tests, then the phase is committed with **[git-strategy](skills/best-practices/git-strategy)**.
 
@@ -111,11 +111,11 @@ Skills are grouped by purpose and listed alphabetically within each group.
 
 | Skill | Purpose |
 |---|---|
-| [debugging](skills/development/debugging) | Reproduce, isolate the root cause, and fix with tdd |
-| [evaluator](skills/development/evaluator) | Independent read-only phase evaluation, run by implement before each commit |
-| [implement](skills/development/implement) | Implement plan phases using tdd with one commit per phase |
+| [debugging](skills/development/debugging) | Reproduce, isolate the root cause, and fix with test-driven-development |
+| [evaluator](skills/development/evaluator) | Independent read-only phase evaluation, run by implement-prd before each commit |
+| [implement-prd](skills/development/implement-prd) | Implement plan phases using test-driven-development with one commit per phase |
 | [refactor](skills/development/refactor) | Behavior-preserving restructuring in small green steps, one commit per refactor |
-| [tdd](skills/development/tdd) | Red-green-refactor cycles over small slices, following test-strategy |
+| [test-driven-development](skills/development/test-driven-development) | Red-green-refactor cycles over small slices, following test-strategy |
 
 ### Delivery
 
@@ -126,7 +126,7 @@ Skills are grouped by purpose and listed alphabetically within each group.
 | [quality-gates](skills/delivery/quality-gates) | Pre-commit hook that applies lint and runs related tests |
 
 > [!NOTE]
-> The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement` runs once per phase before the commit.
+> The plugin ships no standalone agent definitions, so the same package works on Claude and OpenAI. The independent evaluator is the `evaluator` skill, which `implement-prd` runs once per phase before the commit.
 
 ## Repository layout
 

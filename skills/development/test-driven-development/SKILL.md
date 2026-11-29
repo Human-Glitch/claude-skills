@@ -1,5 +1,5 @@
 ---
-name: tdd
+name: test-driven-development
 description: Build or change behavior with strict test-driven development (red-green-refactor) following test-strategy. Use for features, non-trivial bug fixes, and behavior changes, with or without a plan file. Small changes do not require it.
 ---
 
@@ -28,7 +28,7 @@ Drive every change with red-green-refactor cycles over small, independently test
 
 ## Rules
 
-- Small changes do not require tdd.
+- Small changes do not require test-driven-development.
 - For everything else, never write production code without a failing test first.
 - Keep each cycle small. One behavior per test.
 - Follow `test-strategy` for test kinds, mocks, fixtures, and placement.

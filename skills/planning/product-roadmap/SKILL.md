@@ -69,7 +69,7 @@ Move from broad to specific: each section's decisions inform the next. Ask multi
 - Group features by problem domain. A milestone covers one or more domains, and later milestones harden them from there. The last milestone is where feature coverage is complete; flag any feature that does not belong to a domain.
 - The roadmap is an open-ended design document with no fixed template and no status tracking. Progress is shown by the prds mapped to each milestone.
 - Milestones describe outcomes, not tasks. Tasks and acceptance criteria belong to prd.
-- Keep questions high-level; defer edge cases and implementation detail to prd and implement.
+- Keep questions high-level; defer edge cases and implementation detail to prd and implement-prd.
 - Do not ask about timelines, estimates, team size, budget, or other project management topics.
 - Never invent answers silently; record every default as an assumption.
 - Keep the document concise and easy to update.

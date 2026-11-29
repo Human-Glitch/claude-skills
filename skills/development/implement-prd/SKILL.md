@@ -1,13 +1,13 @@
 ---
-name: implement
-description: Implement one or more phases from a provider MD plan in a markdown file, using tdd for each slice and one commit per phase. Use when the user asks to "implement Phase X", continue from the most recent completed phase, or keep implementing phases sequentially from a plan .md file.
+name: implement-prd
+description: Implement one or more phases from a provider MD plan in a markdown file, using test-driven-development for each slice and one commit per phase. Use when the user asks to "implement Phase X", continue from the most recent completed phase, or keep implementing phases sequentially from a plan .md file.
 ---
 
 # Implement
 
 ## Overview
 
-Implement phases from a markdown plan in order. Each phase is built with `tdd`, validated against its acceptance criteria, and committed before the next begins.
+Implement phases from a markdown plan in order. Each phase is built with `test-driven-development`, validated against its acceptance criteria, and committed before the next begins.
 
 ## Workflow
 
@@ -29,13 +29,13 @@ Implement phases from a markdown plan in order. Each phase is built with `tdd`, 
    - Extract the phase goals, checklist items, or success criteria.
    - Summarize them back to the user before coding.
 
-5. Build with `tdd`.
-   - Apply `tdd` to each slice of the phase.
+5. Build with `test-driven-development`.
+   - Apply `test-driven-development` to each slice of the phase.
    - Check off a criterion only after it is validated, during the slice that satisfies it.
    - Mark completed checklist items. Add notes only for blocking issues or deviations from the plan.
 
 6. Evaluate the phase.
-   - Run `evaluator` on the phase once every criterion is checked off and before committing. Skip it for small changes that `tdd` exempts and for small revisions requested by the user.
+   - Run `evaluator` on the phase once every criterion is checked off and before committing. Skip it for small changes that `test-driven-development` exempts and for small revisions requested by the user.
    - On a fail, fix the findings, uncheck any criterion reported as not met or unverifiable, validate it again, and rerun `evaluator`.
    - Proceed to the commit only on a pass.
 
