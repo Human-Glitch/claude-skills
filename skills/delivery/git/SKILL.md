@@ -11,7 +11,12 @@ Standard git practice applies. This skill only records the preferences to follow
 
 ## Preferences
 
-- Branch off the up-to-date default branch and never commit to it directly.
+- Always branch off the latest default branch, fetched first, and never commit to it directly.
+- If changes were made before branching, move them to the new branch in this order, then continue working:
+  1. `git add .`
+  2. `git stash`
+  3. Create the branch off the latest default branch.
+  4. `git stash pop`
 - Name branches `type/short-description` in lowercase with hyphens, using the work's commit type, such as `feat/git-skills` or `fix/gitignore-secrets`.
 - One purpose per branch and one logical change per commit, with the tests passing at each commit.
 - Write commit messages as Conventional Commits: `type(scope): subject`, imperative and lowercase, 72 characters or fewer, with a body only when the reason is not obvious. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
